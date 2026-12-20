@@ -36,3 +36,4 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-20 | Hero project row scrolls sideways on every screen size | With more than five projects a fixed five-column grid no longer fits. |
 | 2026-12-20 | "Personal project" label instead of "Academic project" | Sofia does not want to highlight that she is a student. |
 | 2026-12-20 | Added Bento-Ya (UX/UI) labeled "Team project" | It was a group project; the label avoids claiming it as solo work. |
+| 2026-12-20 | Bento-Ya project page credits Arianna Vitolo, Dana Cruz and Lucia Fernandez as the team | Sofia's choice. |

@@ -15,6 +15,7 @@ export type Project = {
   name: string;
   discipline: string;
   credit: "Personal project" | "Team project";
+  team?: readonly string[];
   image: { src: string; alt: string };
 };
 
@@ -89,6 +90,7 @@ export const PROJECTS: readonly Project[] = [
     name: "Bento-Ya",
     discipline: "UX/UI, food ordering app",
     credit: "Team project",
+    team: ["Arianna Vitolo", "Dana Cruz", "Lucia Fernandez"],
     image: { src: "/work/bentoya.jpg", alt: "Bento-Ya app on a tablet over a red background" },
   },
 ];
