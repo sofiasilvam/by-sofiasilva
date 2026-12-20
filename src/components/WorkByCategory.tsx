@@ -55,7 +55,7 @@ export function WorkByCategory() {
           {projects.map((project, index) => (
             <li
               key={`${active}-${project.slug}`}
-              className={`w-[72vw] shrink-0 snap-start animate-card-in md:w-full ${SLOT_CLASSES[index % SLOT_CLASSES.length]}`}
+              className={`w-strip-card shrink-0 snap-start animate-card-in md:w-full ${SLOT_CLASSES[index % SLOT_CLASSES.length]}`}
             >
               <ProjectCard project={project} sizes="(min-width: 768px) 14rem, 72vw" />
             </li>

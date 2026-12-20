@@ -28,6 +28,8 @@
   --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
   --spacing-header: 4.5rem;
   --spacing-control: 2.75rem;
+  --spacing-strip-card: 72vw;
+  --spacing-strip-card-md: 19.5vw;
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
 
   --wordmark-em-width: 4.6;

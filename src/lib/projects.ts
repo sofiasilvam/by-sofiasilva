@@ -21,10 +21,10 @@ export type Project = {
 export const PROJECTS: readonly Project[] = [
   {
     slug: "fixit",
-    categories: ["UX/UI"],
+    categories: ["UX/UI", "Branding"],
     name: "FixIt",
     discipline: "UX/UI, app and landing page",
-    academic: false,
+    academic: true,
     image: { src: "/work/fixit.jpg", alt: "FixIt app screens on phones over a red background" },
   },
   {
@@ -58,6 +58,30 @@ export const PROJECTS: readonly Project[] = [
     discipline: "3D campaign",
     academic: true,
     image: { src: "/work/vnt.jpg", alt: "3D render of a breakfast scene with VNT branded cup" },
+  },
+  {
+    slug: "meditar",
+    categories: ["Editorial design", "Branding"],
+    name: "Meditar",
+    discipline: "Book collection and publisher identity",
+    academic: true,
+    image: { src: "/work/meditar.jpg", alt: "Meditar book cover with a die-cut circle showing a leaf print" },
+  },
+  {
+    slug: "yorokobu",
+    categories: ["Editorial design"],
+    name: "Yorokobu",
+    discipline: "3D magazine cover",
+    academic: true,
+    image: { src: "/work/yorokobu.jpg", alt: "3D render of a figure asleep in a green armchair for a Yorokobu cover" },
+  },
+  {
+    slug: "activit",
+    categories: ["Photography"],
+    name: "Activit",
+    discipline: "Product photography",
+    academic: true,
+    image: { src: "/work/activit.jpg", alt: "Activit sparkling water can among lemons and limes" },
   },
 ];
 

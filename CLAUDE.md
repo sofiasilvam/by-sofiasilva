@@ -8,7 +8,7 @@ Personal portfolio of Sofia Silva, graphic designer (branding, web, UX/UI). Site
 
 - Visitor: brands looking for a visual identity.
 - One action: write to Sofia on WhatsApp. The primary CTA label is "Contact" everywhere and opens WhatsApp.
-- Proof: five projects from her PDF portfolio. IKEA, Häagen-Dazs and VNT Collab are academic projects and are labeled as such.
+- Proof: projects from her PDF portfolio and dossiers. Academic projects are labeled as such (all except Cáliz del Sol, still to confirm).
 
 ## Design tokens
 
@@ -32,3 +32,5 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-20 | Work section: giant stacked category list in Minion Pro, active category in black, its projects around it | Sofia's request and her reference (RSF Specials). Categories: Branding, Packaging, Editorial design, UX/UI, Social media, Photography. |
 | 2026-12-20 | "Photography" instead of "Product photography" as category | Sofia's choice. |
 | 2026-12-20 | Categories without projects are hidden | Never show an empty slot; Editorial design has no project yet. |
+| 2026-12-20 | Added Meditar, Yorokobu and Activit; FixIt marked academic (UDIT 2025) | New dossiers from Sofia. |
+| 2026-12-20 | Hero project row scrolls sideways on every screen size | With more than five projects a fixed five-column grid no longer fits. |
