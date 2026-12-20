@@ -8,7 +8,7 @@ Personal portfolio of Sofia Silva, graphic designer (branding, web, UX/UI). Site
 
 - Visitor: brands looking for a visual identity.
 - One action: write to Sofia on WhatsApp. The primary CTA label is "Contact" everywhere and opens WhatsApp.
-- Proof: projects from her PDF portfolio and dossiers. Every project so far is academic (UDIT) and is labeled as such. Names on the dossiers (Juan Carlos Gauli, Lara Marín, Maria Gargoles) are teachers, not co-authors.
+- Proof: projects from her PDF portfolio and dossiers. Every project so far was made at university, but Sofia does not want to highlight that she is a student: cards say "Personal project", which keeps it clear none were client commissions. Names on the dossiers (Juan Carlos Gauli, Lara Marín, Maria Gargoles) are teachers, not co-authors.
 
 ## Design tokens
 
@@ -34,3 +34,4 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-20 | Categories without projects are hidden | Never show an empty slot; Editorial design has no project yet. |
 | 2026-12-20 | Added Meditar, Yorokobu and Activit; FixIt marked academic (UDIT 2025) | New dossiers from Sofia. |
 | 2026-12-20 | Hero project row scrolls sideways on every screen size | With more than five projects a fixed five-column grid no longer fits. |
+| 2026-12-20 | "Personal project" label instead of "Academic project" | Sofia does not want to highlight that she is a student. |

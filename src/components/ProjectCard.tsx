@@ -23,7 +23,7 @@ export function ProjectCard({ project, sizes }: ProjectCardProps) {
         <span>
           <span className="block">{project.name}</span>
           <span className="block text-ink-muted">{project.discipline}</span>
-          {project.academic ? <span className="block text-ink-muted">Academic project</span> : null}
+          {project.personal ? <span className="block text-ink-muted">Personal project</span> : null}
         </span>
       </div>
     </a>
