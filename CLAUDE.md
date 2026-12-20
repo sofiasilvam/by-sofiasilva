@@ -8,7 +8,7 @@ Personal portfolio of Sofia Silva, graphic designer (branding, web, UX/UI). Site
 
 - Visitor: brands looking for a visual identity.
 - One action: write to Sofia on WhatsApp. The primary CTA label is "Contact" everywhere and opens WhatsApp.
-- Proof: projects from her PDF portfolio and dossiers. Academic projects are labeled as such (all except Cáliz del Sol, still to confirm).
+- Proof: projects from her PDF portfolio and dossiers. Every project so far is academic (UDIT) and is labeled as such. Names on the dossiers (Juan Carlos Gauli, Lara Marín, Maria Gargoles) are teachers, not co-authors.
 
 ## Design tokens
 

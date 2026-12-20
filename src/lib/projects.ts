@@ -40,7 +40,7 @@ export const PROJECTS: readonly Project[] = [
     categories: ["Branding", "Packaging"],
     name: "Cáliz del Sol",
     discipline: "Wine label and identity",
-    academic: false,
+    academic: true,
     image: { src: "/work/caliz.jpg", alt: "Cáliz del Sol wine bottle on a set table" },
   },
   {
