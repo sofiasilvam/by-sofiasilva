@@ -11,16 +11,21 @@ export type Category = (typeof CATEGORIES)[number];
 
 export type ProjectImage = { src: string; alt: string };
 
+export type GalleryItem = ProjectImage & { video?: string };
+
 export type Project = {
   slug: string;
   categories: readonly Category[];
   name: string;
   discipline: string;
-  credit: "Personal project" | "Team project";
+  credit: "Personal project" | "Team project" | "Event campaign";
+  client?: string;
+  creativeDirection?: string;
   team?: readonly string[];
   image: ProjectImage;
   summary?: string;
-  gallery?: readonly ProjectImage[];
+  gallery?: readonly GalleryItem[];
+  galleryLayout?: "landscape" | "portrait";
 };
 
 export const PROJECTS: readonly Project[] = [
@@ -108,6 +113,26 @@ export const PROJECTS: readonly Project[] = [
     credit: "Team project",
     team: ["Arianna Vitolo", "Dana Cruz", "Lucia Fernandez"],
     image: { src: "/work/bentoya.jpg", alt: "Bento-Ya app on a tablet over a red background" },
+  },
+  {
+    slug: "modare-swap-party",
+    categories: ["Social media"],
+    name: "ModaRE Swap Party",
+    discipline: "Social media campaign",
+    credit: "Event campaign",
+    client: "ModaRE, Universidad Europea",
+    creativeDirection: "@nazaamora",
+    image: { src: "/work/modare.jpg", alt: "ModaRE Swap Party post with a student holding a Circoolar Swap Party sign" },
+    summary:
+      "Visual design for the social media campaign of the ModaRE Swap Party, an event about fashion, creativity and sustainability. Vibrant colors, dynamic compositions and a playful graphic approach share the idea behind it: giving clothes a second life and showing that circular fashion can be creative.",
+    galleryLayout: "portrait",
+    gallery: [
+      { src: "/work/modare/01.jpg", video: "/work/modare/01.mp4", alt: "Animated post announcing clothing collection on Wednesday 18 November" },
+      { src: "/work/modare/02.jpg", video: "/work/modare/02.mp4", alt: "Animated post announcing clothing collection on Thursday 19 November" },
+      { src: "/work/modare/03.jpg", video: "/work/modare/03.mp4", alt: "Animated post with a Circoolar Swap Party sign for Thursday 26 November" },
+      { src: "/work/modare/04.jpg", video: "/work/modare/04.mp4", alt: "Animated post announcing clothing collection on Tuesday 17 November" },
+      { src: "/work/modare/05.jpg", video: "/work/modare/05.mp4", alt: "Animated post announcing clothing collection on Monday 23 November" },
+    ],
   },
 ];
 
