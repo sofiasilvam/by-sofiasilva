@@ -4,6 +4,7 @@
   --color-paper: #ffffff;
   --color-ink: #000000;
   --color-ink-muted: #5c5c5c;
+  --color-ink-faint: #949494;
   --color-line: rgb(0 0 0 / 0.09);
 
   --font-sans: "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -14,6 +15,8 @@
   --text-body--line-height: 1.5;
   --text-lead: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
   --text-lead--line-height: 1.2;
+  --text-category: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
+  --text-category--line-height: 1.05;
   --text-wordmark: calc((100vw - 2 * var(--spacing-gutter)) / var(--wordmark-em-width));
   --text-wordmark--line-height: 0.9;
 
@@ -25,10 +28,24 @@
   --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
   --spacing-header: 4.5rem;
   --spacing-control: 2.75rem;
+  --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
 
   --wordmark-em-width: 4.6;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-card-in: card-in 0.5s var(--ease-out-soft) both;
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 html {

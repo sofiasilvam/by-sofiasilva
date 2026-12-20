@@ -1,5 +1,17 @@
+export const CATEGORIES = [
+  "Branding",
+  "Packaging",
+  "Editorial design",
+  "UX/UI",
+  "Social media",
+  "Photography",
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
+
 export type Project = {
   slug: string;
+  categories: readonly Category[];
   name: string;
   discipline: string;
   academic: boolean;
@@ -9,6 +21,7 @@ export type Project = {
 export const PROJECTS: readonly Project[] = [
   {
     slug: "fixit",
+    categories: ["UX/UI"],
     name: "FixIt",
     discipline: "UX/UI, app and landing page",
     academic: false,
@@ -16,6 +29,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "haagen-dazs",
+    categories: ["Photography", "Social media"],
     name: "Häagen-Dazs",
     discipline: "Product photography",
     academic: true,
@@ -23,6 +37,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "caliz-del-sol",
+    categories: ["Branding", "Packaging"],
     name: "Cáliz del Sol",
     discipline: "Wine label and identity",
     academic: false,
@@ -30,6 +45,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "ikea",
+    categories: ["Branding", "Social media"],
     name: "IKEA",
     discipline: "Rebranding",
     academic: true,
@@ -37,9 +53,20 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "vnt-collab",
+    categories: ["Social media"],
     name: "VNT Collab",
-    discipline: "3D campaign for social media",
+    discipline: "3D campaign",
     academic: true,
     image: { src: "/work/vnt.jpg", alt: "3D render of a breakfast scene with VNT branded cup" },
   },
 ];
+
+export const projectNumber = (project: Project) =>
+  String(PROJECTS.indexOf(project) + 1).padStart(2, "0");
+
+export const projectsIn = (category: Category) =>
+  PROJECTS.filter((project) => project.categories.includes(category));
+
+export const CATEGORIES_WITH_PROJECTS = CATEGORIES.filter(
+  (category) => projectsIn(category).length > 0,
+);

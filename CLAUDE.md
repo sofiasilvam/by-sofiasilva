@@ -29,3 +29,6 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-20 | Hero: giant wordmark, one line of copy, project strip below | Ideas from iamrossmason.com (numbered project row, giant name) and Sofia's extra references (work visible in the first viewport). |
 | 2026-12-20 | No Contact button inside the hero body | The header Contact button is already in the first viewport; two identical buttons side by side looked redundant. |
 | 2026-12-20 | Data Evolution: only the social media pieces | Sofia's choice. |
+| 2026-12-20 | Work section: giant stacked category list in Minion Pro, active category in black, its projects around it | Sofia's request and her reference (RSF Specials). Categories: Branding, Packaging, Editorial design, UX/UI, Social media, Photography. |
+| 2026-12-20 | "Photography" instead of "Product photography" as category | Sofia's choice. |
+| 2026-12-20 | Categories without projects are hidden | Never show an empty slot; Editorial design has no project yet. |
