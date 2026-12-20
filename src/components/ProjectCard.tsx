@@ -1,14 +1,15 @@
 import Image from "next/image";
-import { type Project, projectNumber } from "@/lib/projects";
+import Link from "next/link";
+import { type Project, projectHref, projectNumber } from "@/lib/projects";
 
 type ProjectCardProps = {
   project: Project;
   sizes: string;
 };
 
-export function ProjectCard({ project, sizes }: ProjectCardProps) {
+function CardBody({ project, sizes }: ProjectCardProps) {
   return (
-    <a href={`#${project.slug}`} className="group block">
+    <>
       <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
         <Image
           src={project.image.src}
@@ -26,6 +27,21 @@ export function ProjectCard({ project, sizes }: ProjectCardProps) {
           <span className="block text-ink-muted">{project.credit}</span>
         </span>
       </div>
-    </a>
+    </>
+  );
+}
+
+export function ProjectCard({ project, sizes }: ProjectCardProps) {
+  if (!project.gallery) {
+    return (
+      <div className="group block">
+        <CardBody project={project} sizes={sizes} />
+      </div>
+    );
+  }
+  return (
+    <Link href={projectHref(project)} className="group block">
+      <CardBody project={project} sizes={sizes} />
+    </Link>
   );
 }

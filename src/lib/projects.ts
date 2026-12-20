@@ -9,6 +9,8 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number];
 
+export type ProjectImage = { src: string; alt: string };
+
 export type Project = {
   slug: string;
   categories: readonly Category[];
@@ -16,7 +18,9 @@ export type Project = {
   discipline: string;
   credit: "Personal project" | "Team project";
   team?: readonly string[];
-  image: { src: string; alt: string };
+  image: ProjectImage;
+  summary?: string;
+  gallery?: readonly ProjectImage[];
 };
 
 export const PROJECTS: readonly Project[] = [
@@ -27,6 +31,18 @@ export const PROJECTS: readonly Project[] = [
     discipline: "UX/UI, app and landing page",
     credit: "Personal project",
     image: { src: "/work/fixit.jpg", alt: "FixIt app screens on phones over a red background" },
+    summary:
+      "FixIt is a mobile learning app that simplifies daily life with short, step-by-step video tutorials, from home repairs to paperwork, in just a few minutes. A responsive landing page completes the experience and shares the same illustration style as the app.",
+    gallery: [
+      { src: "/work/fixit/01.jpg", alt: "FixIt app screens on phones over a red background" },
+      { src: "/work/fixit/02.jpg", alt: "Three FixIt screens on phones over a blue background" },
+      { src: "/work/fixit/03.jpg", alt: "FixIt home and search screens over a green background" },
+      { src: "/work/fixit/04.jpg", alt: "FixIt landing page on a laptop, tablet and phone" },
+      { src: "/work/fixit/05.jpg", alt: "FixIt Independent Living and Community screens over yellow" },
+      { src: "/work/fixit/06.jpg", alt: "FixIt landing page on tablets over a navy background" },
+      { src: "/work/fixit/07.jpg", alt: "FixIt landing page sections on a laptop over red" },
+      { src: "/work/fixit/08.jpg", alt: "FixIt splash and Cleaning Basics screens on phones" },
+    ],
   },
   {
     slug: "haagen-dazs",
@@ -104,3 +120,15 @@ export const projectsIn = (category: Category) =>
 export const CATEGORIES_WITH_PROJECTS = CATEGORIES.filter(
   (category) => projectsIn(category).length > 0,
 );
+
+export const projectHref = (project: Project) => `/work/${project.slug}`;
+
+export const projectsWithPage = () => PROJECTS.filter((project) => project.gallery);
+
+export const findProject = (slug: string) => PROJECTS.find((project) => project.slug === slug);
+
+export const nextProjectWithPage = (project: Project) => {
+  const withPage = projectsWithPage();
+  const index = withPage.indexOf(project);
+  return withPage.length > 1 ? withPage[(index + 1) % withPage.length] : undefined;
+};

@@ -37,3 +37,6 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-20 | "Personal project" label instead of "Academic project" | Sofia does not want to highlight that she is a student. |
 | 2026-12-20 | Added Bento-Ya (UX/UI) labeled "Team project" | It was a group project; the label avoids claiming it as solo work. |
 | 2026-12-20 | Bento-Ya project page credits Arianna Vitolo, Dana Cruz and Lucia Fernandez as the team | Sofia's choice. |
+| 2026-12-20 | Project pages show final artwork and mockups only, no process or moodboards | Sofia's choice. |
+| 2026-12-20 | Project page: name in Minion Pro, short summary from her dossier, gallery alternating one full-width and two half-width images | Keeps the focus on the work. Only projects with a gallery get a page and a link. |
+| 2026-12-20 | Shared contact block (Contact button, WhatsApp, email) at the end of every page | Every page has its own contact block. |
