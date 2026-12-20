@@ -1,0 +1,31 @@
+@AGENTS.md
+
+# by.sofiasilva
+
+Personal portfolio of Sofia Silva, graphic designer (branding, web, UX/UI). Site copy is in English. Talk to Sofia in Spanish.
+
+## Positioning
+
+- Visitor: brands looking for a visual identity.
+- One action: write to Sofia on WhatsApp. The primary CTA label is "Contact" everywhere and opens WhatsApp.
+- Proof: five projects from her PDF portfolio. IKEA, Häagen-Dazs and VNT Collab are academic projects and are labeled as such.
+
+## Design tokens
+
+All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, sizes, radii or easings in components.
+
+- Color: white paper, black ink, `#5c5c5c` muted text, black at 9% for lines. No accent color: the projects bring the color.
+- Type: Minion Pro (serif) only for the wordmark and whole standalone lines. Neue Haas Grotesk Text for everything else. Both come from Adobe Fonts kit `cka5svm` (domains: localhost, 127.0.0.1, *.vercel.app). Add the production domain to the kit before launch.
+- Radius: 4px controls, 8px cards, 16px panels, 0 for project images.
+
+## Decisions log
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 2026-12-20 | Black and white only, no palette | Sofia's projects are already very colorful. |
+| 2026-12-20 | Wordmark `by.sofiasilva` in Minion Pro, "by" in italic | Sofia's own logo. |
+| 2026-12-20 | Hand-drawn display face from the PDF is not used on the site | Two typefaces maximum: Minion Pro plus a sans. |
+| 2026-12-20 | Site in English | Sofia's choice. |
+| 2026-12-20 | Hero: giant wordmark, one line of copy, project strip below | Ideas from iamrossmason.com (numbered project row, giant name) and Sofia's extra references (work visible in the first viewport). |
+| 2026-12-20 | No Contact button inside the hero body | The header Contact button is already in the first viewport; two identical buttons side by side looked redundant. |
+| 2026-12-20 | Data Evolution: only the social media pieces | Sofia's choice. |
