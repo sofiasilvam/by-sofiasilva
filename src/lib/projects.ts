@@ -9,14 +9,23 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number];
 
+export type ProjectImage = { src: string; alt: string };
+
+export type GalleryItem = ProjectImage & { video?: string };
+
 export type Project = {
   slug: string;
   categories: readonly Category[];
   name: string;
   discipline: string;
-  credit: "Personal project" | "Team project";
+  credit: "Personal project" | "Team project" | "Event campaign";
+  client?: string;
+  creativeDirection?: string;
   team?: readonly string[];
-  image: { src: string; alt: string };
+  image: ProjectImage;
+  summary?: string;
+  gallery?: readonly GalleryItem[];
+  galleryLayout?: "landscape" | "portrait";
 };
 
 export const PROJECTS: readonly Project[] = [
@@ -27,6 +36,18 @@ export const PROJECTS: readonly Project[] = [
     discipline: "UX/UI, app and landing page",
     credit: "Personal project",
     image: { src: "/work/fixit.jpg", alt: "FixIt app screens on phones over a red background" },
+    summary:
+      "FixIt is a mobile learning app that simplifies daily life with short, step-by-step video tutorials, from home repairs to paperwork, in just a few minutes. A responsive landing page completes the experience and shares the same illustration style as the app.",
+    gallery: [
+      { src: "/work/fixit/01.jpg", alt: "FixIt app screens on phones over a red background" },
+      { src: "/work/fixit/02.jpg", alt: "Three FixIt screens on phones over a blue background" },
+      { src: "/work/fixit/03.jpg", alt: "FixIt home and search screens over a green background" },
+      { src: "/work/fixit/04.jpg", alt: "FixIt landing page on a laptop, tablet and phone" },
+      { src: "/work/fixit/05.jpg", alt: "FixIt Independent Living and Community screens over yellow" },
+      { src: "/work/fixit/06.jpg", alt: "FixIt landing page on tablets over a navy background" },
+      { src: "/work/fixit/07.jpg", alt: "FixIt landing page sections on a laptop over red" },
+      { src: "/work/fixit/08.jpg", alt: "FixIt splash and Cleaning Basics screens on phones" },
+    ],
   },
   {
     slug: "haagen-dazs",
@@ -93,6 +114,26 @@ export const PROJECTS: readonly Project[] = [
     team: ["Arianna Vitolo", "Dana Cruz", "Lucia Fernandez"],
     image: { src: "/work/bentoya.jpg", alt: "Bento-Ya app on a tablet over a red background" },
   },
+  {
+    slug: "modare-swap-party",
+    categories: ["Social media"],
+    name: "ModaRE Swap Party",
+    discipline: "Social media campaign",
+    credit: "Event campaign",
+    client: "ModaRE",
+    creativeDirection: "@nazaamora",
+    image: { src: "/work/modare.jpg", alt: "ModaRE Swap Party post with a student holding a Circoolar Swap Party sign" },
+    summary:
+      "Visual design for the social media campaign of the ModaRE Swap Party, an event about fashion, creativity and sustainability. Vibrant colors, dynamic compositions and a playful graphic approach share the idea behind it: giving clothes a second life and showing that circular fashion can be creative.",
+    galleryLayout: "portrait",
+    gallery: [
+      { src: "/work/modare/01.jpg", video: "/work/modare/01.mp4", alt: "Animated post announcing clothing collection on Wednesday 18 November" },
+      { src: "/work/modare/02.jpg", video: "/work/modare/02.mp4", alt: "Animated post announcing clothing collection on Thursday 19 November" },
+      { src: "/work/modare/03.jpg", video: "/work/modare/03.mp4", alt: "Animated post with a Circoolar Swap Party sign for Thursday 26 November" },
+      { src: "/work/modare/04.jpg", video: "/work/modare/04.mp4", alt: "Animated post announcing clothing collection on Tuesday 17 November" },
+      { src: "/work/modare/05.jpg", video: "/work/modare/05.mp4", alt: "Animated post announcing clothing collection on Monday 23 November" },
+    ],
+  },
 ];
 
 export const projectNumber = (project: Project) =>
@@ -104,3 +145,15 @@ export const projectsIn = (category: Category) =>
 export const CATEGORIES_WITH_PROJECTS = CATEGORIES.filter(
   (category) => projectsIn(category).length > 0,
 );
+
+export const projectHref = (project: Project) => `/work/${project.slug}`;
+
+export const projectsWithPage = () => PROJECTS.filter((project) => project.gallery);
+
+export const findProject = (slug: string) => PROJECTS.find((project) => project.slug === slug);
+
+export const nextProjectWithPage = (project: Project) => {
+  const withPage = projectsWithPage();
+  const index = withPage.indexOf(project);
+  return withPage.length > 1 ? withPage[(index + 1) % withPage.length] : undefined;
+};
