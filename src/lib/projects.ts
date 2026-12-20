@@ -23,6 +23,7 @@ export type Project = {
   creativeDirection?: string;
   team?: readonly string[];
   image: ProjectImage;
+  featuredImage?: ProjectImage;
   summary?: string;
   gallery?: readonly GalleryItem[];
   galleryLayout?: "landscape" | "portrait";
@@ -64,6 +65,7 @@ export const PROJECTS: readonly Project[] = [
     discipline: "Wine label and identity",
     credit: "Personal project",
     image: { src: "/work/caliz.jpg", alt: "Cáliz del Sol wine bottle on a set table" },
+    featuredImage: { src: "/work/caliz-bottles.jpg", alt: "Three Cáliz del Sol wine bottles with pink, blue and purple labels" },
   },
   {
     slug: "ikea",
@@ -157,3 +159,9 @@ export const nextProjectWithPage = (project: Project) => {
   const index = withPage.indexOf(project);
   return withPage.length > 1 ? withPage[(index + 1) % withPage.length] : undefined;
 };
+
+const FEATURED_SLUGS = ["fixit", "haagen-dazs", "caliz-del-sol"] as const;
+
+export const FEATURED_PROJECTS: readonly Project[] = FEATURED_SLUGS.flatMap((slug) =>
+  PROJECTS.filter((project) => project.slug === slug),
+);

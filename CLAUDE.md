@@ -42,3 +42,4 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-20 | Shared contact block (Contact button, WhatsApp, email) at the end of every page | Every page has its own contact block. |
 | 2026-12-20 | Added ModaRE Swap Party (Social media), a real event campaign: labeled "Event campaign", with "For: ModaRE" and "Creative direction: @nazaamora" credits (not tied to Universidad Europea, per Sofia) | Sofia's text says the visual design was hers and credits @nazaamora as creative mind. |
 | 2026-12-20 | Animated posts play as muted looping videos; paused when the system asks for reduced motion | Social media pieces were delivered as motion. |
+| 2026-12-21 | Hero rebuilt like iamrossmason.com: "Featured projects" row (FixIt, Häagen-Dazs, Cáliz del Sol with the three-bottle mockup), giant wordmark at the bottom | Sofia's request with a screenshot of the reference. Replaces the full scrolling project row in the hero. |
