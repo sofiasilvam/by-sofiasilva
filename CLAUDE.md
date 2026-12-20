@@ -8,7 +8,7 @@ Personal portfolio of Sofia Silva, graphic designer (branding, web, UX/UI). Site
 
 - Visitor: brands looking for a visual identity.
 - One action: write to Sofia on WhatsApp. The primary CTA label is "Contact" everywhere and opens WhatsApp.
-- Proof: five projects from her PDF portfolio. IKEA, Häagen-Dazs and VNT Collab are academic projects and are labeled as such.
+- Proof: projects from her PDF portfolio and dossiers. Every project so far was made at university, but Sofia does not want to highlight that she is a student: cards say "Personal project", which keeps it clear none were client commissions. Names on the dossiers (Juan Carlos Gauli, Lara Marín, Maria Gargoles) are teachers, not co-authors.
 
 ## Design tokens
 
@@ -29,3 +29,11 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-20 | Hero: giant wordmark, one line of copy, project strip below | Ideas from iamrossmason.com (numbered project row, giant name) and Sofia's extra references (work visible in the first viewport). |
 | 2026-12-20 | No Contact button inside the hero body | The header Contact button is already in the first viewport; two identical buttons side by side looked redundant. |
 | 2026-12-20 | Data Evolution: only the social media pieces | Sofia's choice. |
+| 2026-12-20 | Work section: giant stacked category list in Minion Pro, active category in black, its projects around it | Sofia's request and her reference (RSF Specials). Categories: Branding, Packaging, Editorial design, UX/UI, Social media, Photography. |
+| 2026-12-20 | "Photography" instead of "Product photography" as category | Sofia's choice. |
+| 2026-12-20 | Categories without projects are hidden | Never show an empty slot; Editorial design has no project yet. |
+| 2026-12-20 | Added Meditar, Yorokobu and Activit; FixIt marked academic (UDIT 2025) | New dossiers from Sofia. |
+| 2026-12-20 | Hero project row scrolls sideways on every screen size | With more than five projects a fixed five-column grid no longer fits. |
+| 2026-12-20 | "Personal project" label instead of "Academic project" | Sofia does not want to highlight that she is a student. |
+| 2026-12-20 | Added Bento-Ya (UX/UI) labeled "Team project" | It was a group project; the label avoids claiming it as solo work. |
+| 2026-12-20 | Bento-Ya project page credits Arianna Vitolo, Dana Cruz and Lucia Fernandez as the team | Sofia's choice. |
