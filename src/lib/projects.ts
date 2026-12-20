@@ -120,7 +120,7 @@ export const PROJECTS: readonly Project[] = [
     name: "ModaRE Swap Party",
     discipline: "Social media campaign",
     credit: "Event campaign",
-    client: "ModaRE, Universidad Europea",
+    client: "ModaRE",
     creativeDirection: "@nazaamora",
     image: { src: "/work/modare.jpg", alt: "ModaRE Swap Party post with a student holding a Circoolar Swap Party sign" },
     summary:
