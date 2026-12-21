@@ -225,13 +225,14 @@ export const CATEGORIES_WITH_PROJECTS = CATEGORIES.filter(
   (category) => projectsIn(category).length > 0,
 );
 
-export type CategoryCover = { image: ProjectImage; title: string; detail: string };
+export type CategoryCover = { image: ProjectImage; title: string; detail: string; href: string };
 
 export const CATEGORY_COVERS: Partial<Record<Category, CategoryCover>> = {
   Photography: {
     image: { src: "/work/photography-cover.jpg", alt: "Passengers looking out of the round windows of a boat cabin" },
     title: "Personal photography",
     detail: "Los Cabos",
+    href: "/photography",
   },
 };
 

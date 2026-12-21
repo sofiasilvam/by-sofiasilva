@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
 import {
@@ -76,7 +77,14 @@ export function WorkByCategory() {
               );
             })}
           </ul>
-          {hiddenCount > 0 ? (
+          {cover ? (
+            <Link
+              href={cover.href}
+              className="mt-8 text-[0.9375rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              {`See all ${active} projects`}
+            </Link>
+          ) : hiddenCount > 0 ? (
             <button
               type="button"
               aria-expanded={showAll}
@@ -99,19 +107,21 @@ export function WorkByCategory() {
               key={`${active}-cover`}
               className={`w-strip-card shrink-0 snap-start animate-card-in md:w-strip-card-md xl:w-full ${SLOT_CLASSES[0]}`}
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
-                <Image
-                  src={cover.image.src}
-                  alt={cover.image.alt}
-                  fill
-                  sizes="(min-width: 1280px) 11rem, 72vw"
-                  className="object-cover"
-                />
-              </div>
-              <p className="mt-3 text-[0.875rem] leading-snug">
-                <span className="block">{cover.title}</span>
-                <span className="block text-ink-muted">{cover.detail}</span>
-              </p>
+              <Link href={cover.href} className="group block">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
+                  <Image
+                    src={cover.image.src}
+                    alt={cover.image.alt}
+                    fill
+                    sizes="(min-width: 1280px) 11rem, 72vw"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="mt-3 text-[0.875rem] leading-snug">
+                  <span className="block">{cover.title}</span>
+                  <span className="block text-ink-muted">{cover.detail}</span>
+                </p>
+              </Link>
             </li>
           ) : null}
           {projects.map((project, index) => (
