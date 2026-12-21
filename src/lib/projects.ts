@@ -187,6 +187,21 @@ export const PROJECTS: readonly Project[] = [
       { src: "/work/italy/05.jpg", alt: "Tourists under a stone arch looking out at Roman ruins", portrait: true },
     ],
   },
+  {
+    slug: "xicama",
+    categories: ["Branding", "Packaging"],
+    name: "Xicama",
+    discipline: "Branding and packaging for jicama chips",
+    credit: "Personal project",
+    image: { src: "/work/xicama.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
+    gallery: [
+      { src: "/work/xicama/01.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
+      { src: "/work/xicama/02.jpg", alt: "Pink Xicama Adobadas bag lying on a pile of chili jicama chips" },
+      { src: "/work/xicama/03.jpg", alt: "Jicama chips in a steel bowl on a pink and burgundy striped cloth" },
+      { src: "/work/xicama/04.jpg", alt: "Xicama brand board with the logo, stripes and the illustrated girl character" },
+      { src: "/work/xicama/05.jpg", alt: "Sal y Limón, Salsas Negras and Adobadas bags over a white background" },
+    ],
+  },
 ];
 
 export const projectNumber = (project: Project) =>
