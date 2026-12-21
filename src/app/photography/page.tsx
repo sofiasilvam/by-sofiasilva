@@ -26,14 +26,14 @@ export default function PhotographyPage() {
           </div>
           {cover ? (
             <figure className="mt-10 md:mt-16">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-media bg-line md:aspect-[16/7]">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-media bg-line md:aspect-[2/1]">
                 <Image
                   src={cover.image.src}
                   alt={cover.image.alt}
                   fill
                   priority
                   sizes="100vw"
-                  className="object-cover"
+                  className="object-cover object-[50%_80%]"
                 />
               </div>
               <figcaption className="mt-3 text-[0.875rem] leading-snug">

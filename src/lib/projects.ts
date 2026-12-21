@@ -169,7 +169,7 @@ export const PROJECTS: readonly Project[] = [
     name: "Camino de Santiago",
     discipline: "Documentary photography",
     credit: "Personal project",
-    image: { src: "/work/camino.jpg", alt: "Pilgrims with backpacks crossing a forest stream" },
+    image: { src: "/work/camino.jpg", alt: "Two pilgrims walking along a stream through a green forest" },
     galleryLayout: "series",
     gallery: [
       { src: "/work/camino/01.jpg", alt: "Two pilgrims unpacking in a hostel bedroom" },
