@@ -25,6 +25,7 @@ export type Project = {
   team?: readonly string[];
   image: ProjectImage;
   featuredImage?: ProjectImage;
+  categoryImages?: Partial<Record<Category, ProjectImage>>;
   summary?: string;
   gallery?: readonly GalleryItem[];
   galleryLayout?: "landscape" | "portrait" | "series";
@@ -67,6 +68,9 @@ export const PROJECTS: readonly Project[] = [
     credit: "Personal project",
     image: { src: "/work/caliz.jpg", alt: "Cáliz del Sol wine bottle on a set table" },
     featuredImage: { src: "/work/caliz-bottles.jpg", alt: "Three Cáliz del Sol wine bottles with pink, blue and purple labels" },
+    categoryImages: {
+      Packaging: { src: "/work/caliz-bottles.jpg", alt: "Three Cáliz del Sol wine bottles with pink, blue and purple labels" },
+    },
   },
   {
     slug: "ikea",
@@ -197,6 +201,9 @@ export const PROJECTS: readonly Project[] = [
     client: "Xicama",
     summary: "Brand identity and packaging for Xicama, a new brand of jicama chips, under its tagline “¡Tu mejor snack!”. Three flavors, Sal y Limón, Salsas Negras and Adobadas, each with its own color and the same illustrated character.",
     image: { src: "/work/xicama.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
+    categoryImages: {
+      Branding: { src: "/work/xicama/04.jpg", alt: "Xicama brand board with the logo, stripes and the illustrated girl character" },
+    },
     gallery: [
       { src: "/work/xicama/01.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
       { src: "/work/xicama/02.jpg", alt: "Pink Xicama Adobadas bag lying on a pile of chili jicama chips" },
@@ -219,6 +226,21 @@ export const CATEGORIES_WITH_PROJECTS = CATEGORIES.filter(
 
 export const CATEGORY_COVERS: Partial<Record<Category, ProjectImage>> = {
   Photography: { src: "/work/photography-cover.jpg", alt: "Passengers looking out of the round windows of a boat cabin" },
+};
+
+const CATEGORY_HIGHLIGHTS: Partial<Record<Category, readonly string[]>> = {
+  Branding: ["xicama", "caliz-del-sol", "ikea"],
+  "Social media": ["modare-swap-party", "ikea", "vnt-collab"],
+  Photography: ["faking-a-photographer", "camino-de-santiago"],
+};
+
+export const projectsInByHighlight = (category: Category) => {
+  const highlights = CATEGORY_HIGHLIGHTS[category] ?? [];
+  const rank = (project: Project) => {
+    const index = highlights.indexOf(project.slug);
+    return index === -1 ? highlights.length : index;
+  };
+  return projectsIn(category).toSorted((a, b) => rank(a) - rank(b));
 };
 
 export const projectHref = (project: Project) => `/work/${project.slug}`;
