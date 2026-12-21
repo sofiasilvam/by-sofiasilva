@@ -18,7 +18,7 @@ export type Project = {
   categories: readonly Category[];
   name: string;
   discipline: string;
-  credit: "Personal project" | "Team project" | "Event campaign";
+  credit: "Personal project" | "Team project" | "Event campaign" | "Client project";
   client?: string;
   creativeDirection?: string;
   team?: readonly string[];
@@ -192,7 +192,9 @@ export const PROJECTS: readonly Project[] = [
     categories: ["Branding", "Packaging"],
     name: "Xicama",
     discipline: "Branding and packaging for jicama chips",
-    credit: "Personal project",
+    credit: "Client project",
+    client: "Xicama",
+    summary: "Brand identity and packaging for Xicama, a new brand of jicama chips, under its tagline “¡Tu mejor snack!”. Three flavors, Sal y Limón, Salsas Negras and Adobadas, each with its own color and the same illustrated character.",
     image: { src: "/work/xicama.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
     gallery: [
       { src: "/work/xicama/01.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
