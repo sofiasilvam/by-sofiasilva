@@ -8,12 +8,9 @@ export function Hero() {
         Featured projects
       </p>
       <FeaturedProjects />
-      <div className="mt-auto pt-10">
-        <h1 className="text-body">Graphic designer. Branding, web and UX/UI.</h1>
-        <p aria-hidden="true" className="-ml-[0.04em] whitespace-nowrap text-wordmark tracking-[-0.02em]">
-          <Wordmark />
-        </p>
-      </div>
+      <h1 className="mt-auto -ml-[0.04em] whitespace-nowrap pt-10 text-wordmark tracking-[-0.02em]">
+        <Wordmark />
+      </h1>
     </section>
   );
 }
