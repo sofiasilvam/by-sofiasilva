@@ -5,6 +5,7 @@ export const CATEGORIES = [
   "UX/UI",
   "Social media",
   "Photography",
+  "Product photography",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -52,7 +53,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "haagen-dazs",
-    categories: ["Photography", "Social media"],
+    categories: ["Product photography", "Social media"],
     name: "Häagen-Dazs",
     discipline: "Product photography",
     credit: "Personal project",
@@ -101,7 +102,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: "activit",
-    categories: ["Photography"],
+    categories: ["Product photography"],
     name: "Activit",
     discipline: "Product photography",
     credit: "Personal project",
