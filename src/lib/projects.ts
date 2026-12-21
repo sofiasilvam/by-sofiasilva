@@ -11,7 +11,7 @@ export type Category = (typeof CATEGORIES)[number];
 
 export type ProjectImage = { src: string; alt: string };
 
-export type GalleryItem = ProjectImage & { video?: string };
+export type GalleryItem = ProjectImage & { video?: string; portrait?: boolean };
 
 export type Project = {
   slug: string;
@@ -26,7 +26,7 @@ export type Project = {
   featuredImage?: ProjectImage;
   summary?: string;
   gallery?: readonly GalleryItem[];
-  galleryLayout?: "landscape" | "portrait";
+  galleryLayout?: "landscape" | "portrait" | "series";
 };
 
 export const PROJECTS: readonly Project[] = [
@@ -136,6 +136,57 @@ export const PROJECTS: readonly Project[] = [
       { src: "/work/modare/05.jpg", video: "/work/modare/05.mp4", alt: "Animated post announcing clothing collection on Monday 23 November" },
     ],
   },
+  {
+    slug: "faking-a-photographer",
+    categories: ["Photography"],
+    name: "Faking a Photographer",
+    discipline: "Staged documentary photography",
+    credit: "Personal project",
+    image: { src: "/work/faking.jpg", alt: "Woman in a red skirt lying on the grass by a river" },
+    summary:
+      "A staged documentary series that reinterprets the work of Magnum photographer Alessandra Sanguinetti. Natural light, rural settings and quiet, reflective poses, with muted greens and rustic reds. Flowers and natural textures carry the themes of growth and memory.",
+    galleryLayout: "series",
+    gallery: [
+      { src: "/work/faking/01.jpg", alt: "Woman in a red skirt lying on the grass by a river" },
+      { src: "/work/faking/02.jpg", alt: "Woman running across a field holding purple flowers" },
+      { src: "/work/faking/03.jpg", alt: "Woman crouching among yellow flowering bushes" },
+      { src: "/work/faking/04.jpg", alt: "Woman sitting against a brick wall beside a dirt path", portrait: true },
+      { src: "/work/faking/05.jpg", alt: "Black and white portrait of a woman sitting by a window over tall grass" },
+    ],
+  },
+  {
+    slug: "camino-de-santiago",
+    categories: ["Photography"],
+    name: "Camino de Santiago",
+    discipline: "Documentary photography",
+    credit: "Personal project",
+    image: { src: "/work/camino.jpg", alt: "Pilgrims with backpacks crossing a forest stream" },
+    galleryLayout: "series",
+    gallery: [
+      { src: "/work/camino/01.jpg", alt: "Two pilgrims unpacking in a hostel bedroom" },
+      { src: "/work/camino/02.jpg", alt: "Pilgrims with backpacks crossing a forest stream" },
+      { src: "/work/camino/03.jpg", alt: "Pilgrim with trekking poles stepping over stones in a stream" },
+      { src: "/work/camino/04.jpg", alt: "Two pilgrims walking along a stream through a green forest" },
+      { src: "/work/camino/05.jpg", alt: "Black and white photo of friends talking in a hostel living room" },
+      { src: "/work/camino/06.jpg", alt: "Black and white photo of a woman cooking in a small kitchen" },
+    ],
+  },
+  {
+    slug: "italy",
+    categories: ["Photography"],
+    name: "Italy",
+    discipline: "Travel photography",
+    credit: "Personal project",
+    image: { src: "/work/italy.jpg", alt: "Laundry drying on a line across a white wall with green shutters" },
+    galleryLayout: "series",
+    gallery: [
+      { src: "/work/italy/01.jpg", alt: "Smiling woman in sunglasses at a window, shot with a fisheye lens", portrait: true },
+      { src: "/work/italy/02.jpg", alt: "Laundry drying on a line across a white wall with green shutters" },
+      { src: "/work/italy/03.jpg", alt: "Black and white photo of a man smoking on a bench outside a café" },
+      { src: "/work/italy/04.jpg", alt: "Black and white photo of visitors in a gallery room" },
+      { src: "/work/italy/05.jpg", alt: "Tourists under a stone arch looking out at Roman ruins", portrait: true },
+    ],
+  },
 ];
 
 export const projectNumber = (project: Project) =>
@@ -147,6 +198,10 @@ export const projectsIn = (category: Category) =>
 export const CATEGORIES_WITH_PROJECTS = CATEGORIES.filter(
   (category) => projectsIn(category).length > 0,
 );
+
+export const CATEGORY_COVERS: Partial<Record<Category, ProjectImage>> = {
+  Photography: { src: "/work/photography-cover.jpg", alt: "Passengers looking out of the round windows of a boat cabin" },
+};
 
 export const projectHref = (project: Project) => `/work/${project.slug}`;
 

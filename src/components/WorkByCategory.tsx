@@ -5,20 +5,25 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   CATEGORIES_WITH_PROJECTS,
+  CATEGORY_COVERS,
   type Category,
   type Project,
+  type ProjectImage,
   projectHref,
   projectsIn,
 } from "@/lib/projects";
 
 const FIRST_CATEGORY = CATEGORIES_WITH_PROJECTS[0];
 
-function InlineImage({ project }: { project: Project }) {
+const firstSlug = (category: Category) =>
+  CATEGORY_COVERS[category] ? undefined : projectsIn(category)[0].slug;
+
+function InlineImage({ image: source, project }: { image: ProjectImage; project?: Project }) {
   const image = (
     <Image
-      key={project.slug}
-      src={project.image.src}
-      alt={project.image.alt}
+      key={source.src}
+      src={source.src}
+      alt={source.alt}
       fill
       sizes="(min-width: 768px) 16rem, 40vw"
       className="animate-card-in object-cover"
@@ -26,7 +31,7 @@ function InlineImage({ project }: { project: Project }) {
   );
   return (
     <span className="relative mx-[0.12em] inline-block h-[1.2em] w-[3em] translate-y-[0.18em] overflow-hidden rounded-media bg-line align-baseline">
-      {project.gallery ? (
+      {project?.gallery ? (
         <Link href={projectHref(project)} aria-label={`View ${project.name}`} className="absolute inset-0">
           {image}
         </Link>
@@ -40,12 +45,13 @@ function InlineImage({ project }: { project: Project }) {
 export function WorkByCategory() {
   const [category, setCategory] = useState<Category>(FIRST_CATEGORY);
   const projects = projectsIn(category);
-  const [slug, setSlug] = useState(projects[0].slug);
-  const project = projects.find((item) => item.slug === slug) ?? projects[0];
+  const [slug, setSlug] = useState(firstSlug(FIRST_CATEGORY));
+  const cover = CATEGORY_COVERS[category];
+  const project = projects.find((item) => item.slug === slug) ?? (cover ? undefined : projects[0]);
 
   const chooseCategory = (next: Category) => {
     setCategory(next);
-    setSlug(projectsIn(next)[0].slug);
+    setSlug(firstSlug(next));
   };
 
   return (
@@ -80,11 +86,11 @@ export function WorkByCategory() {
 
       <div className="flex flex-1 flex-col items-center justify-center py-section text-center">
         <p aria-live="polite" className="font-serif text-category">
-          {category}( <InlineImage project={project} /> ){project.name}
+          {category}( <InlineImage image={project?.image ?? cover ?? projects[0].image} project={project} /> ){project?.name}
         </p>
         <ul aria-label={`${category} projects`} className="mt-10 text-lead">
           {projects.map((item) => {
-            const isActive = item.slug === project.slug;
+            const isActive = item.slug === project?.slug;
             return (
               <li key={item.slug}>
                 <button
@@ -106,8 +112,8 @@ export function WorkByCategory() {
       </div>
 
       <div className="flex items-end justify-between gap-8 text-[0.875rem] leading-snug">
-        <p>{project.discipline}</p>
-        <p className="text-right">{project.credit}</p>
+        <p>{project?.discipline}</p>
+        <p className="text-right">{project?.credit}</p>
       </div>
     </section>
   );
