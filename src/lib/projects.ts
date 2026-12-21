@@ -29,6 +29,7 @@ export type Project = {
   summary?: string;
   gallery?: readonly GalleryItem[];
   galleryLayout?: "landscape" | "portrait" | "series";
+  editorialIntro?: { large: ProjectImage; small: ProjectImage };
 };
 
 export const PROJECTS: readonly Project[] = [
@@ -152,12 +153,14 @@ export const PROJECTS: readonly Project[] = [
     summary:
       "A staged documentary series that reinterprets the work of Magnum photographer Alessandra Sanguinetti. Natural light, rural settings and quiet, reflective poses, with muted greens and rustic reds. Flowers and natural textures carry the themes of growth and memory.",
     galleryLayout: "series",
+    editorialIntro: {
+      large: { src: "/work/faking/04.jpg", alt: "Woman sitting against a brick wall beside a dirt path" },
+      small: { src: "/work/faking/05.jpg", alt: "Black and white portrait of a woman sitting by a window over tall grass" },
+    },
     gallery: [
       { src: "/work/faking/01.jpg", alt: "Woman in a red skirt lying on the grass by a river" },
       { src: "/work/faking/02.jpg", alt: "Woman running across a field holding purple flowers" },
       { src: "/work/faking/03.jpg", alt: "Woman crouching among yellow flowering bushes" },
-      { src: "/work/faking/04.jpg", alt: "Woman sitting against a brick wall beside a dirt path", portrait: true },
-      { src: "/work/faking/05.jpg", alt: "Black and white portrait of a woman sitting by a window over tall grass" },
     ],
   },
   {
