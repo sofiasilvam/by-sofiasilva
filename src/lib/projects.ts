@@ -69,6 +69,7 @@ export const PROJECTS: readonly Project[] = [
     image: { src: "/work/caliz.jpg", alt: "Cáliz del Sol wine bottle on a set table" },
     featuredImage: { src: "/work/caliz-bottles.jpg", alt: "Three Cáliz del Sol wine bottles with pink, blue and purple labels" },
     categoryImages: {
+      Branding: { src: "/work/caliz-label.jpg", alt: "Blue Cáliz del Sol wine label with the logo and the sun character" },
       Packaging: { src: "/work/caliz-bottles.jpg", alt: "Three Cáliz del Sol wine bottles with pink, blue and purple labels" },
     },
   },
@@ -78,7 +79,7 @@ export const PROJECTS: readonly Project[] = [
     name: "IKEA",
     discipline: "Rebranding",
     credit: "Personal project",
-    image: { src: "/work/ikea.jpg", alt: "IKEA rebranding billboard reading Simply a bed" },
+    image: { src: "/work/ikea-card.jpg", alt: "IKEA rebranding billboard with a bed and the new logo" },
   },
   {
     slug: "vnt-collab",
@@ -202,7 +203,7 @@ export const PROJECTS: readonly Project[] = [
     summary: "Brand identity and packaging for Xicama, a new brand of jicama chips, under its tagline “¡Tu mejor snack!”. Three flavors, Sal y Limón, Salsas Negras and Adobadas, each with its own color and the same illustrated character.",
     image: { src: "/work/xicama.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
     categoryImages: {
-      Branding: { src: "/work/xicama/04.jpg", alt: "Xicama brand board with the logo, stripes and the illustrated girl character" },
+      Packaging: { src: "/work/xicama/02.jpg", alt: "Pink Xicama Adobadas bag lying on a pile of chili jicama chips" },
     },
     gallery: [
       { src: "/work/xicama/01.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
@@ -214,9 +215,6 @@ export const PROJECTS: readonly Project[] = [
   },
 ];
 
-export const projectNumber = (project: Project) =>
-  String(PROJECTS.indexOf(project) + 1).padStart(2, "0");
-
 export const projectsIn = (category: Category) =>
   PROJECTS.filter((project) => project.categories.includes(category));
 
@@ -224,14 +222,20 @@ export const CATEGORIES_WITH_PROJECTS = CATEGORIES.filter(
   (category) => projectsIn(category).length > 0,
 );
 
-export const CATEGORY_COVERS: Partial<Record<Category, ProjectImage>> = {
-  Photography: { src: "/work/photography-cover.jpg", alt: "Passengers looking out of the round windows of a boat cabin" },
+export type CategoryCover = { image: ProjectImage; title: string; detail: string };
+
+export const CATEGORY_COVERS: Partial<Record<Category, CategoryCover>> = {
+  Photography: {
+    image: { src: "/work/photography-cover.jpg", alt: "Passengers looking out of the round windows of a boat cabin" },
+    title: "Personal photography",
+    detail: "Los Cabos",
+  },
 };
 
 const CATEGORY_HIGHLIGHTS: Partial<Record<Category, readonly string[]>> = {
   Branding: ["xicama", "caliz-del-sol", "ikea"],
   "Social media": ["modare-swap-party", "ikea", "vnt-collab"],
-  Photography: ["faking-a-photographer", "camino-de-santiago"],
+  Photography: ["faking-a-photographer", "italy"],
 };
 
 export const projectsInByHighlight = (category: Category) => {

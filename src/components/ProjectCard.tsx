@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { type Project, type ProjectImage, projectHref, projectNumber } from "@/lib/projects";
+import { type Project, type ProjectImage, projectHref } from "@/lib/projects";
 
 const ASPECT_CLASSES = {
   portrait: "aspect-[4/5]",
@@ -26,13 +26,10 @@ function CardBody({ project, sizes, image = project.image, shape = "portrait" }:
           className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]"
         />
       </div>
-      <div className="mt-3 grid grid-cols-[2.25rem_1fr] text-[0.875rem] leading-snug">
-        <span>{projectNumber(project)}.</span>
-        <span>
-          <span className="block">{project.name}</span>
-          <span className="block text-ink-muted">{project.discipline}</span>
-          <span className="block text-ink-muted">{project.credit}</span>
-        </span>
+      <div className="mt-3 text-[0.875rem] leading-snug">
+        <span className="block">{project.name}</span>
+        <span className="block text-ink-muted">{project.discipline}</span>
+        <span className="block text-ink-muted">{project.credit}</span>
       </div>
     </>
   );

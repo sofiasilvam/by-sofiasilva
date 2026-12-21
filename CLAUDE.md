@@ -53,3 +53,6 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-21 | Work shows at most 3 items around the category list (the Photography cover counts as one); a "See all {category} projects" link shows the rest. Highlights: Branding = Xicama, Cáliz del Sol, IKEA; Social media = ModaRE, IKEA, VNT Collab; Photography = cover, Faking a Photographer, Camino de Santiago | Sofia: "que no se vea tan lleno". |
 | 2026-12-21 | Projects in both Branding and Packaging use a different image per category (Xicama: brand board in Branding, bags in Packaging; Cáliz del Sol: logo scene in Branding, three bottles in Packaging), same project page | Sofia's choice. |
 | 2026-12-21 | Project counts next to the category names removed | Sofia's choice. |
+| 2026-12-21 | Project numbers (01., 02.) removed from every card | Sofia's choice. |
+| 2026-12-21 | Card images: Xicama shows the blue-background bags in Branding and the bag on chips in Packaging; Cáliz del Sol shows the blue label (full logo) in Branding; IKEA card cropped to the bed and logo on the billboard | Sofia's picks; no logo cut in a thumbnail. |
+| 2026-12-21 | Photography cover caption "Personal photography, Los Cabos"; highlights Faking a Photographer and Italy (laundry photo); Camino de Santiago under "See all" | Sofia's choice. |

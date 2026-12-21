@@ -101,13 +101,17 @@ export function WorkByCategory() {
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
                 <Image
-                  src={cover.src}
-                  alt={cover.alt}
+                  src={cover.image.src}
+                  alt={cover.image.alt}
                   fill
                   sizes="(min-width: 1280px) 11rem, 72vw"
                   className="object-cover"
                 />
               </div>
+              <p className="mt-3 text-[0.875rem] leading-snug">
+                <span className="block">{cover.title}</span>
+                <span className="block text-ink-muted">{cover.detail}</span>
+              </p>
             </li>
           ) : null}
           {projects.map((project, index) => (
