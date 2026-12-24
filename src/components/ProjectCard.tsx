@@ -5,6 +5,7 @@ import { type Project, type ProjectImage, projectHref } from "@/lib/projects";
 const ASPECT_CLASSES = {
   portrait: "aspect-[4/5]",
   featured: "aspect-[4/5] md:aspect-[4/3]",
+  short: "aspect-square xl:aspect-[4/5]",
 } as const;
 
 type ProjectCardProps = {

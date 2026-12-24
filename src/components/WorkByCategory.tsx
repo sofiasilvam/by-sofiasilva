@@ -50,7 +50,7 @@ export function WorkByCategory() {
       aria-labelledby="work-heading"
       className="px-gutter py-section"
     >
-      <h2 id="work-heading" className="sr-only">
+      <h2 id="work-heading" className="mb-8 text-category leading-none tracking-[-0.02em] xl:sr-only">
         Work
       </h2>
       <div className="grid gap-10 xl:h-[50rem] xl:grid-cols-[minmax(0,11rem)_minmax(0,11rem)_1fr_minmax(0,11rem)_minmax(0,11rem)] xl:grid-rows-2 xl:gap-x-6 xl:gap-y-12">
@@ -67,7 +67,7 @@ export function WorkByCategory() {
                     onClick={() => choose(category)}
                     onMouseEnter={() => choose(category)}
                     onFocus={() => choose(category)}
-                    className={`whitespace-nowrap font-serif text-category transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+                    className={`whitespace-nowrap text-body transition-colors xl:font-serif xl:text-category duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
                       isActive ? "text-ink" : "text-ink-faint hover:text-ink"
                     }`}
                   >
@@ -80,7 +80,7 @@ export function WorkByCategory() {
           {cover ? (
             <Link
               href={cover.href}
-              className="mt-8 text-[0.9375rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              className="mt-4 text-[0.9375rem] text-ink-muted underline xl:mt-8 underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               {`See all ${active} projects`}
             </Link>
@@ -90,7 +90,7 @@ export function WorkByCategory() {
               aria-expanded={showAll}
               aria-controls="work-projects"
               onClick={() => setShowAll((value) => !value)}
-              className="mt-8 text-[0.9375rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              className="mt-4 text-[0.9375rem] text-ink-muted underline xl:mt-8 underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               {showAll ? "Show fewer" : `See all ${active} projects`}
             </button>
@@ -100,12 +100,12 @@ export function WorkByCategory() {
           id="work-projects"
           aria-live="polite"
           aria-label={`${active} projects`}
-          className="-mx-gutter flex scroll-pl-gutter snap-x snap-mandatory gap-3 overflow-x-auto px-gutter [touch-action:pan-x] [scrollbar-width:none] xl:contents"
+          className="grid grid-cols-2 items-start gap-x-3 gap-y-10 md:grid-cols-3 xl:contents"
         >
           {cover ? (
             <li
               key={`${active}-cover`}
-              className={`w-strip-card shrink-0 snap-start animate-card-in md:w-strip-card-md xl:w-full ${SLOT_CLASSES[0]}`}
+              className={`animate-card-in ${SLOT_CLASSES[0]}`}
             >
               <Link href={cover.href} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
@@ -113,7 +113,7 @@ export function WorkByCategory() {
                     src={cover.image.src}
                     alt={cover.image.alt}
                     fill
-                    sizes="(min-width: 1280px) 11rem, 72vw"
+                    sizes="(min-width: 1280px) 11rem, (min-width: 768px) 33vw, 50vw"
                     className="object-cover"
                   />
                 </div>
@@ -127,12 +127,13 @@ export function WorkByCategory() {
           {projects.map((project, index) => (
             <li
               key={`${active}-${project.slug}`}
-              className={`w-strip-card shrink-0 snap-start animate-card-in md:w-strip-card-md xl:w-full ${SLOT_CLASSES[(index + slotOffset) % SLOT_CLASSES.length]}`}
+              className={`animate-card-in ${SLOT_CLASSES[(index + slotOffset) % SLOT_CLASSES.length]}`}
             >
               <ProjectCard
                 project={project}
                 image={project.categoryImages?.[active]}
-                sizes="(min-width: 1280px) 11rem, 72vw"
+                shape={(index + slotOffset) % 2 === 1 ? "short" : "portrait"}
+                sizes="(min-width: 1280px) 11rem, (min-width: 768px) 33vw, 50vw"
               />
             </li>
           ))}
