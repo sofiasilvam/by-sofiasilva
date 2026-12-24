@@ -14,10 +14,17 @@ type ProjectCardProps = {
   shape?: keyof typeof ASPECT_CLASSES;
 };
 
-function CardBody({ project, sizes, image = project.image, shape = "portrait" }: ProjectCardProps) {
+function CardBody({
+  project,
+  sizes,
+  image = project.image,
+  shape = "portrait",
+}: ProjectCardProps) {
   return (
     <>
-      <div className={`relative ${ASPECT_CLASSES[shape]} overflow-hidden rounded-media bg-line`}>
+      <div
+        className={`relative ${ASPECT_CLASSES[shape]} overflow-hidden rounded-media bg-line`}
+      >
         <Image
           src={image.src}
           alt={image.alt}
