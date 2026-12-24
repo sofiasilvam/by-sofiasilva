@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
 import {
   CATEGORIES_WITH_PROJECTS,
@@ -12,6 +12,11 @@ import {
 } from "@/lib/projects";
 
 const VISIBLE_SLOTS = 3;
+
+const CAROUSEL_ITEM =
+  "w-carousel-card shrink-0 snap-center transition-transform duration-500 ease-out-soft md:w-carousel-card-md xl:w-full xl:transition-none";
+const CAROUSEL_INACTIVE =
+  "max-xl:origin-top max-xl:translate-y-10 max-xl:scale-[0.8]";
 
 const SLOT_CLASSES = [
   "xl:col-start-1 xl:row-start-1 xl:self-start",
@@ -38,11 +43,30 @@ export function WorkByCategory() {
     ? allProjects
     : allProjects.slice(0, allProjects.length - hiddenCount);
 
+  const [centered, setCentered] = useState(0);
+  const carousel = useRef<HTMLOListElement>(null);
+
   const choose = (category: Category) => {
     if (category === active) return;
     setActive(category);
     setShowAll(false);
+    setCentered(0);
+    carousel.current?.scrollTo({ left: 0 });
   };
+
+  const trackCenter = () => {
+    const list = carousel.current;
+    if (!list) return;
+    const middle = list.scrollLeft + list.clientWidth / 2;
+    const items = Array.from(list.children) as HTMLElement[];
+    const distances = items.map((item) =>
+      Math.abs(item.offsetLeft + item.offsetWidth / 2 - middle),
+    );
+    setCentered(distances.indexOf(Math.min(...distances)));
+  };
+
+  const itemClass = (position: number) =>
+    `${CAROUSEL_ITEM} ${position === centered ? "" : CAROUSEL_INACTIVE} ${SLOT_CLASSES[position % SLOT_CLASSES.length]}`;
 
   return (
     <section
@@ -50,7 +74,10 @@ export function WorkByCategory() {
       aria-labelledby="work-heading"
       className="px-gutter py-section"
     >
-      <h2 id="work-heading" className="mb-8 text-category leading-none tracking-[-0.02em] xl:sr-only">
+      <h2
+        id="work-heading"
+        className="mb-8 text-category leading-none tracking-[-0.02em] xl:sr-only"
+      >
         Work
       </h2>
       <div className="grid gap-10 xl:h-[50rem] xl:grid-cols-[minmax(0,11rem)_minmax(0,11rem)_1fr_minmax(0,11rem)_minmax(0,11rem)] xl:grid-rows-2 xl:gap-x-6 xl:gap-y-12">
@@ -100,20 +127,19 @@ export function WorkByCategory() {
           id="work-projects"
           aria-live="polite"
           aria-label={`${active} projects`}
-          className="grid grid-cols-2 items-start gap-x-3 gap-y-10 md:grid-cols-3 xl:contents"
+          ref={carousel}
+          onScroll={trackCenter}
+          className="-mx-gutter flex snap-x snap-mandatory items-start gap-6 overflow-x-auto px-carousel-inset pb-10 [touch-action:pan-x] [scrollbar-width:none] md:px-carousel-inset-md xl:contents"
         >
           {cover ? (
-            <li
-              key={`${active}-cover`}
-              className={`animate-card-in ${SLOT_CLASSES[0]}`}
-            >
-              <Link href={cover.href} className="group block">
+            <li key={`${active}-cover`} className={itemClass(0)}>
+              <Link href={cover.href} className="group block animate-card-in">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
                   <Image
                     src={cover.image.src}
                     alt={cover.image.alt}
                     fill
-                    sizes="(min-width: 1280px) 11rem, (min-width: 768px) 33vw, 50vw"
+                    sizes="(min-width: 1280px) 11rem, (min-width: 768px) 34vw, 62vw"
                     className="object-cover"
                   />
                 </div>
@@ -127,14 +153,15 @@ export function WorkByCategory() {
           {projects.map((project, index) => (
             <li
               key={`${active}-${project.slug}`}
-              className={`animate-card-in ${SLOT_CLASSES[(index + slotOffset) % SLOT_CLASSES.length]}`}
+              className={itemClass(index + slotOffset)}
             >
-              <ProjectCard
-                project={project}
-                image={project.categoryImages?.[active]}
-                shape={(index + slotOffset) % 2 === 1 ? "short" : "portrait"}
-                sizes="(min-width: 1280px) 11rem, (min-width: 768px) 33vw, 50vw"
-              />
+              <div className="animate-card-in">
+                <ProjectCard
+                  project={project}
+                  image={project.categoryImages?.[active]}
+                  sizes="(min-width: 1280px) 11rem, (min-width: 768px) 34vw, 62vw"
+                />
+              </div>
             </li>
           ))}
         </ol>
