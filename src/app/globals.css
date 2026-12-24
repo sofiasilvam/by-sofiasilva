@@ -30,6 +30,10 @@
   --spacing-control: 2.75rem;
   --spacing-strip-card: 72vw;
   --spacing-strip-card-md: 19.5vw;
+  --spacing-carousel-card: 62vw;
+  --spacing-carousel-inset: 19vw;
+  --spacing-carousel-card-md: 34vw;
+  --spacing-carousel-inset-md: 33vw;
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
 
   --wordmark-em-width: 4.6;

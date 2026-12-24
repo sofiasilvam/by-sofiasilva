@@ -1,7 +1,7 @@
 import { ContactBlock } from "@/components/ContactBlock";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { WorkByCategory } from "@/components/WorkByCategory";
+import { WorkSection } from "@/components/WorkSection";
 
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <WorkByCategory />
+        <WorkSection />
         <ContactBlock />
       </main>
     </>
