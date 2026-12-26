@@ -216,6 +216,23 @@ export const PROJECTS: readonly Project[] = [
       { src: "/work/xicama/05.jpg", alt: "Sal y Limón, Salsas Negras and Adobadas bags over a white background" },
     ],
   },
+  {
+    slug: "esse-studio",
+    categories: ["Branding"],
+    name: "esse studio",
+    discipline: "Brand identity and brand book",
+    credit: "Personal project",
+    summary: "Brand identity for esse studio, a studio in Miami that makes a business's brand, website and ads with one mind. The isotype is an s that reads “ese”, and the name hides inside words like essence and presence.",
+    image: { src: "/work/esse.jpg", alt: "Blue esse studio shopping bag with the lime green logo" },
+    gallery: [
+      { src: "/work/esse/01.jpg", alt: "Orange esse studio billboard reading look closer" },
+      { src: "/work/esse/02.jpg", alt: "esse studio logo in black on white" },
+      { src: "/work/esse/03.jpg", alt: "esse studio logo on red-orange, blue, lime, mauve, black and white backgrounds" },
+      { src: "/work/esse/04.jpg", alt: "esse studio business card next to a large isotype" },
+      { src: "/work/esse/05.jpg", alt: "Blue esse studio shopping bag with the lime green logo" },
+      { src: "/work/esse/06.jpg", alt: "Pattern of esse studio isotypes in black, blue, lime and mauve" },
+    ],
+  },
 ];
 
 export const projectsIn = (category: Category) =>
