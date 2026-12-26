@@ -254,7 +254,7 @@ export const CATEGORY_COVERS: Partial<Record<Category, CategoryCover>> = {
 };
 
 const CATEGORY_HIGHLIGHTS: Partial<Record<Category, readonly string[]>> = {
-  Branding: ["xicama", "caliz-del-sol", "ikea"],
+  Branding: ["xicama", "caliz-del-sol", "esse-studio"],
   "Social media": ["modare-swap-party", "ikea", "vnt-collab"],
   Photography: ["faking-a-photographer", "italy"],
 };
