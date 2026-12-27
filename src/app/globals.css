@@ -43,7 +43,7 @@
   --color-scrim-soft: rgb(0 0 0 / 0.22);
   --text-category: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
   --text-category--line-height: 1.05;
-  --text-splash: calc(var(--spacing-splash-frame) * 0.12);
+  --text-splash: calc(var(--spacing-splash-frame) * 0.17);
   --text-splash--line-height: 1;
   --text-wordmark: calc((100vw - 2 * var(--spacing-gutter)) / var(--wordmark-em-width));
   --text-wordmark--line-height: 0.9;
@@ -74,7 +74,7 @@
   --spacing-overlay-text: 46vw;
   --spacing-overlay-text-wide: 56vw;
   --spacing-featured: min(20.8vw, 29svh);
-  --spacing-splash-frame: clamp(15rem, 24vw, 26rem);
+  --spacing-splash-frame: clamp(11rem, 15vw, 16rem);
   --spacing-hero-peek: 18svh;
   --spacing-hero-gap: 9svh;
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
@@ -110,6 +110,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+
+.splash-clip {
+  --frame-x: calc(50% - var(--spacing-splash-frame) / 2);
+  --frame-y: calc(50% - var(--spacing-splash-frame) * 2 / 3);
+  clip-path: inset(var(--frame-y) var(--frame-x));
+}
+
+.splash-clip[data-open] {
+  clip-path: inset(0);
+}
 
 .splash-strip {
   clip-path: inset(100% 0 0 0);
