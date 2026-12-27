@@ -12,4 +12,4 @@ export const NAV_LINKS = [
 ] as const;
 
 export const INTRO =
-  "I'm Sofia Silva, a graphic designer working in branding, packaging, UX/UI and photography. This portfolio gathers the identities, packaging, apps and photo series I have made, from Xicama, a jicama chips brand, to personal projects like esse studio and Faking a Photographer. Each project shows the final work: logos, packaging, screens and photographs.";
+  "I'm Sofia Silva, a graphic designer working in branding, packaging, UX/UI and photography. I build visual identities and the pieces that carry them, from logos and packaging to apps and photo series. Here you'll find a selection of that work, shown as final pieces.";

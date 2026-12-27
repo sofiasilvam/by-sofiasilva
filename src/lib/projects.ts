@@ -213,6 +213,7 @@ export const PROJECTS: readonly Project[] = [
     client: "Xicama",
     summary: "Brand identity and packaging for Xicama, a new brand of jicama chips, under its tagline “¡Tu mejor snack!”. Three flavors, Sal y Limón, Salsas Negras and Adobadas, each with its own color and the same illustrated character.",
     image: { src: "/work/xicama.jpg", alt: "Three Xicama jicama chips bags in olive, red and pink over a blue background" },
+    featuredImage: { src: "/work/xicama/06.jpg", alt: "Xicama mural on a street wall with the character, the logo and a bowl of chips" },
     categoryImages: {
       Packaging: { src: "/work/xicama/02.jpg", alt: "Pink Xicama Adobadas bag lying on a pile of chili jicama chips" },
     },
@@ -222,6 +223,8 @@ export const PROJECTS: readonly Project[] = [
       { src: "/work/xicama/03.jpg", alt: "Jicama chips in a steel bowl on a pink and burgundy striped cloth" },
       { src: "/work/xicama/04.jpg", alt: "Xicama brand board with the logo, stripes and the illustrated girl character" },
       { src: "/work/xicama/05.jpg", alt: "Sal y Limón, Salsas Negras and Adobadas bags over a white background" },
+      { src: "/work/xicama/06.jpg", alt: "Xicama mural on a street wall with the character, the logo and a bowl of chips" },
+      { src: "/work/xicama/07.jpg", alt: "Olive Xicama Sal y Limón bag over a white background" },
     ],
   },
   {
@@ -260,7 +263,7 @@ export type CategoryFeature = { image: ProjectImage; href: string };
 
 export const CATEGORY_FEATURES: Partial<Record<Category, CategoryFeature>> = {
   Branding: { image: { src: "/work/esse.jpg", alt: "Blue esse studio shopping bag with the lime green logo" }, href: "/work/esse-studio" },
-  Packaging: { image: { src: "/work/xicama/02.jpg", alt: "Pink Xicama Adobadas bag lying on a pile of chili jicama chips" }, href: "/work/xicama" },
+  Packaging: { image: { src: "/work/xicama/07.jpg", alt: "Olive Xicama Sal y Limón bag over a white background" }, href: "/work/xicama" },
   "UX/UI": { image: { src: "/work/fixit/03.jpg", alt: "FixIt app screens on phones over a green background" }, href: "/work/fixit" },
   "Product photography": { image: { src: "/work/activit/01.jpg", alt: "Three Activit cans floating over a coral pink background" }, href: "/work/activit" },
   Photography: { image: { src: "/work/photography-cover.jpg", alt: "Passengers looking out of the round windows of a boat cabin" }, href: "/photography" },
