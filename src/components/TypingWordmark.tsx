@@ -59,9 +59,11 @@ export function TypingWordmark() {
       <span className="sr-only">{WORDMARK_TEXT}</span>
       <Wordmark className="invisible" />
       <span aria-hidden="true" className="absolute inset-y-0 left-0 whitespace-nowrap">
-        <em className="italic">{WORDMARK.lead}</em>
-        {WORDMARK.open}s{letters(FIRST_FILL, 0)}s{letters(SECOND_FILL, FIRST_FILL.length)}
-        {WORDMARK.close}
+        {WORDMARK.lead}
+        <em className="italic">
+          {WORDMARK.open}s{letters(FIRST_FILL, 0)}s{letters(SECOND_FILL, FIRST_FILL.length)}
+          {WORDMARK.close}
+        </em>
       </span>
     </span>
   );

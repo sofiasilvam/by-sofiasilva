@@ -81,7 +81,7 @@
   --spacing-hero-gap: 9svh;
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
 
-  --wordmark-em-width: 5;
+  --wordmark-em-width: 4.94;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
