@@ -1,3 +1,10 @@
+export const ABOUT_PHOTO = {
+  src: "/about/sofia.jpg",
+  alt: "Sofia Silva lying on a stone balustrade in a park in autumn",
+  width: 3000,
+  height: 2000,
+} as const;
+
 export const ABOUT_TITLE = "I’m Sofia Silva.";
 
 export const ABOUT_PARAGRAPHS = [

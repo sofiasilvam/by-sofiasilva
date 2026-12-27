@@ -6,7 +6,7 @@ import type { ProjectImage } from "@/lib/projects";
 type ImageHeroProps = {
   image: ProjectImage;
   title: string;
-  children: ReactNode;
+  children?: ReactNode;
   backHref?: string;
   wide?: boolean;
   objectPosition?: string;
@@ -41,10 +41,10 @@ export function ImageHero({ image, title, children, backHref, wide = false, obje
           <h1 id="page-title" className="text-section italic tracking-[-0.01em]">
             {title}
           </h1>
-          <div className={`mt-[3vw] hidden text-overlay lg:block ${textWidth}`}>{children}</div>
+          {children ? <div className={`mt-[3vw] hidden text-overlay lg:block ${textWidth}`}>{children}</div> : null}
         </div>
       </div>
-      <div className="px-gutter pt-10 text-about-body md:px-overlay-inset lg:hidden">{children}</div>
+      {children ? <div className="px-gutter pt-10 text-about-body md:px-overlay-inset lg:hidden">{children}</div> : null}
     </section>
   );
 }

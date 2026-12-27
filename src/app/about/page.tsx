@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
-import { ABOUT_BLOCKS, ABOUT_PARAGRAPHS, ABOUT_TITLE, type AboutBlock } from "@/lib/about";
+import { ImageHero } from "@/components/ImageHero";
+import { ABOUT_BLOCKS, ABOUT_PARAGRAPHS, ABOUT_PHOTO, ABOUT_TITLE, type AboutBlock } from "@/lib/about";
 
 export const metadata: Metadata = {
   title: "About me, by.sofiasilva",
@@ -71,23 +72,25 @@ export default function AboutPage() {
   return (
     <>
       <Header />
-      <main className="px-gutter pt-header-stacked pb-section font-serif md:px-about-inset md:pt-header-lg">
-        <section aria-labelledby="page-title" className="pt-10 md:pt-[4vw]">
-          <p className="text-about-item text-ink-muted">About me</p>
-          <h1 id="page-title" className="mt-[0.15em] text-about">
-            {ABOUT_TITLE}
-          </h1>
-          <div className="mt-[1.4em] flex max-w-[44em] flex-col gap-[1em] text-about-body">
-            {ABOUT_PARAGRAPHS.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+      <main className="pt-header-stacked pb-section font-serif md:pt-header-lg">
+        <ImageHero image={ABOUT_PHOTO} title="about me" objectPosition="object-[78%_50%] md:object-center" />
+        <div className="px-gutter md:px-about-inset">
+          <section aria-labelledby="intro-title" className="pt-14 md:pt-[5vw]">
+            <h2 id="intro-title" className="text-about">
+              {ABOUT_TITLE}
+            </h2>
+            <div className="mt-[1.4em] flex max-w-[44em] flex-col gap-[1em] text-about-body">
+              {ABOUT_PARAGRAPHS.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+          <section aria-label="Background" className="mt-14 md:mt-[5vw]">
+            {rows.map((blocks, index) => (
+              <BlockRow key={blocks[0].title} blocks={blocks} first={index === 0} />
             ))}
-          </div>
-        </section>
-        <section aria-label="Background" className="mt-14 md:mt-[5vw]">
-          {rows.map((blocks, index) => (
-            <BlockRow key={blocks[0].title} blocks={blocks} first={index === 0} />
-          ))}
-        </section>
+          </section>
+        </div>
       </main>
     </>
   );
