@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { SPLASH_IMAGES } from "@/lib/splash";
+import { SPLASH_IMAGES, SPLASH_OPEN_IMAGE } from "@/lib/splash";
 
 const START_DELAY_MS = 250;
 const STEP_MS = 230;
@@ -10,6 +10,7 @@ const HOLD_BEFORE_OPEN_MS = 350;
 const OPEN_MS = 1000;
 const HOLD_OPEN_MS = 250;
 const FADE_MS = 700;
+const LAST_INDEX = SPLASH_IMAGES.length - 1;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 type Phase = "frame" | "open" | "leaving" | "done";
@@ -46,15 +47,34 @@ export function IntroScreen() {
         data-open={phase === "frame" ? undefined : ""}
         className="splash-clip absolute inset-0 transition-[clip-path] duration-1000 ease-[var(--ease-in-out-expo)]"
       >
-        {SPLASH_IMAGES.map((src, index) => (
-          <div
-            key={src}
-            data-shown={shown > index ? "" : undefined}
-            className="splash-strip absolute inset-0 transition-[clip-path] duration-500 ease-[var(--ease-out-soft)]"
-          >
-            <Image src={src} alt="" fill loading="eager" sizes="100vw" className="object-cover" />
-          </div>
-        ))}
+        {SPLASH_IMAGES.map((image, index) => {
+          const growing = index === LAST_INDEX && phase !== "frame";
+          return (
+            <div
+              key={image.src}
+              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-[width,height] duration-1000 ease-[var(--ease-in-out-expo)] ${
+                growing ? "h-svh w-screen" : "h-splash-frame-tall w-splash-frame"
+              }`}
+            >
+              <div
+                data-shown={shown > index ? "" : undefined}
+                className="splash-strip absolute inset-0 transition-[clip-path] duration-500 ease-[var(--ease-out-soft)]"
+              >
+                <Image src={image.src} alt="" fill loading="eager" sizes="(min-width: 640px) 16rem, 11rem" className={`object-cover ${image.position ?? ""}`} />
+                {index === LAST_INDEX ? (
+                  <Image
+                    src={SPLASH_OPEN_IMAGE}
+                    alt=""
+                    fill
+                    loading="eager"
+                    sizes="100vw"
+                    className={`object-cover transition-opacity duration-700 ${growing ? "opacity-100" : "opacity-0"}`}
+                  />
+                ) : null}
+              </div>
+            </div>
+          );
+        })}
         <div className="absolute inset-0 bg-scrim-soft" />
       </div>
       <p className="absolute inset-0 flex items-center justify-center font-serif text-splash text-paper">

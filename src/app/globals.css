@@ -75,6 +75,7 @@
   --spacing-overlay-text-wide: 56vw;
   --spacing-featured: min(20.8vw, 29svh);
   --spacing-splash-frame: clamp(11rem, 15vw, 16rem);
+  --spacing-splash-frame-tall: calc(var(--spacing-splash-frame) * 4 / 3);
   --spacing-hero-peek: 18svh;
   --spacing-hero-gap: 9svh;
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
