@@ -94,7 +94,6 @@ const SOURCES: readonly PageSource[] = [
       full("/work/meditar/07.jpg", "Meditar shopping bags in red, green and cream"),
       half("/work/meditar/08.jpg", "Back covers of the three Meditar books"),
       half("/work/meditar/09.jpg", "Meditar promotional leaflet"),
-      full("/work/meditar/10.jpg", "Meditar social media posts shown in a library"),
     ],
   },
   {

@@ -90,7 +90,6 @@ export const IMAGE_SIZES: Readonly<Record<string, readonly [number, number]>> = 
   "/work/meditar/07.jpg": [2336, 1752],
   "/work/meditar/08.jpg": [2400, 1598],
   "/work/meditar/09.jpg": [2336, 1752],
-  "/work/meditar/10.jpg": [2400, 1350],
   "/work/modare.jpg": [1078, 1348],
   "/work/modare/01.jpg": [720, 900],
   "/work/modare/02.jpg": [720, 900],
