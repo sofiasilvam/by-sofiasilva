@@ -10,6 +10,7 @@ type ImageHeroProps = {
   backHref?: string;
   wide?: boolean;
   objectPosition?: string;
+  mobileAspect?: string;
 };
 
 function BackArrow() {
@@ -21,11 +22,11 @@ function BackArrow() {
   );
 }
 
-export function ImageHero({ image, title, children, backHref, wide = false, objectPosition = "" }: ImageHeroProps) {
-  const textWidth = wide ? "lg:max-w-overlay-text-wide" : "lg:max-w-overlay-text";
+export function ImageHero({ image, title, children, backHref, wide = false, objectPosition = "", mobileAspect = "aspect-[4/5]" }: ImageHeroProps) {
+  const textWidth = wide ? "md:max-w-overlay-text-wide" : "md:max-w-overlay-text-wide lg:max-w-overlay-text";
   return (
     <section aria-labelledby="page-title" className="font-serif">
-      <div className="relative aspect-[4/5] overflow-hidden bg-ink md:aspect-[3/2]">
+      <div className={`relative flex ${mobileAspect} flex-col justify-end overflow-hidden bg-ink md:aspect-auto md:min-h-image-hero`}>
         <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className={`object-cover ${objectPosition}`} />
         <div aria-hidden="true" className="absolute inset-0 bg-scrim" />
         {backHref ? (
@@ -37,14 +38,13 @@ export function ImageHero({ image, title, children, backHref, wide = false, obje
             <BackArrow />
           </Link>
         ) : null}
-        <div className="absolute inset-x-0 bottom-0 px-gutter pb-6 text-paper md:px-overlay-inset md:pb-[7%]">
+        <div className="relative px-gutter pb-6 pt-20 text-paper md:px-overlay-inset md:pb-[5svh] md:pt-[12svh]">
           <h1 id="page-title" className="text-section italic tracking-[-0.01em]">
             {title}
           </h1>
-          {children ? <div className={`mt-[3vw] hidden text-overlay lg:block ${textWidth}`}>{children}</div> : null}
+          {children ? <div className={`mt-4 text-overlay md:mt-[3svh] ${textWidth}`}>{children}</div> : null}
         </div>
       </div>
-      {children ? <div className="px-gutter pt-10 text-about-body md:px-overlay-inset lg:hidden">{children}</div> : null}
     </section>
   );
 }

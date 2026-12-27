@@ -74,7 +74,7 @@ export default function AboutPage() {
     <>
       <Header />
       <main className="pt-header-stacked pb-section font-serif md:pt-header-lg">
-        <ImageHero image={ABOUT_PHOTO} title="about me" objectPosition="object-[78%_50%] md:object-center" />
+        <ImageHero image={ABOUT_PHOTO} title="about me" objectPosition="object-[50%_50%] md:object-[50%_45%]" mobileAspect="aspect-[5/4]" />
         <div className="px-gutter md:px-about-inset">
           <section aria-labelledby="intro-title" className="pt-14 md:pt-[5vw]">
             <h2 id="intro-title" className="text-about">
