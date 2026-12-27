@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { ImageHero } from "@/components/ImageHero";
 import { projectPageHref } from "@/lib/project-pages";
 import { SECTIONS, findSection, nextSection, sectionLabel } from "@/lib/sections";
+import { WORDMARK_TEXT } from "@/lib/site";
 
 type PageProps = { params: Promise<{ category: string }> };
 
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const section = findSection((await params).category);
-  return { title: section ? `${section.title}, by.sofiasilva` : "by.sofiasilva" };
+  return { title: section ? `${section.title}, ${WORDMARK_TEXT}` : WORDMARK_TEXT };
 }
 
 export default async function SectionPage({ params }: PageProps) {

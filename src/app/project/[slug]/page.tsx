@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { PageGallery } from "@/components/PageGallery";
 import { PROJECT_PAGES, findProjectPage, nextProjectPage } from "@/lib/project-pages";
+import { WORDMARK_TEXT } from "@/lib/site";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const page = findProjectPage((await params).slug);
-  return page ? { title: `${page.project.name}, by.sofiasilva`, description: page.summary } : {};
+  return page ? { title: `${page.project.name}, ${WORDMARK_TEXT}`, description: page.summary } : {};
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

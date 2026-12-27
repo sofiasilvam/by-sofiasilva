@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { ImageHero } from "@/components/ImageHero";
 import { ABOUT_BLOCKS, ABOUT_PARAGRAPHS, ABOUT_PHOTO, ABOUT_TITLE, type AboutBlock } from "@/lib/about";
+import { WORDMARK_TEXT } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About me, by.sofiasilva",
+  title: `About me, ${WORDMARK_TEXT}`,
 };
 
 const BLOCKS_PER_ROW = 3;

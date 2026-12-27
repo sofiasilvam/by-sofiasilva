@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Wordmark } from "@/components/Wordmark";
+import { WORDMARK, WORDMARK_TEXT } from "@/lib/site";
 
 const FIRST_FILL = ["o", "f", "i", "a"];
 const SECOND_FILL = ["i", "l", "v", "a"];
@@ -54,12 +56,12 @@ export function TypingWordmark() {
 
   return (
     <span className="relative inline-block font-serif">
-      <span className="sr-only">by.sofiasilva</span>
-      <span aria-hidden="true" className="invisible">
-        <em className="italic">by</em>.sofiasilva
-      </span>
+      <span className="sr-only">{WORDMARK_TEXT}</span>
+      <Wordmark className="invisible" />
       <span aria-hidden="true" className="absolute inset-y-0 left-0 whitespace-nowrap">
-        <em className="italic">by</em>.s{letters(FIRST_FILL, 0)}s{letters(SECOND_FILL, FIRST_FILL.length)}
+        <em className="italic">{WORDMARK.lead}</em>
+        {WORDMARK.open}s{letters(FIRST_FILL, 0)}s{letters(SECOND_FILL, FIRST_FILL.length)}
+        {WORDMARK.close}
       </span>
     </span>
   );

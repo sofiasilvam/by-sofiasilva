@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { Wordmark } from "@/components/Wordmark";
 import { SPLASH_IMAGES, SPLASH_OPEN_IMAGE } from "@/lib/splash";
 
 const START_DELAY_MS = 250;
@@ -78,9 +79,7 @@ export function IntroScreen() {
         <div className="absolute inset-0 bg-scrim-soft" />
       </div>
       <p className="absolute inset-0 flex items-center justify-center font-serif text-splash text-paper">
-        <span>
-          <em className="italic">by</em>.sofiasilva
-        </span>
+        <Wordmark />
       </p>
     </div>
   );

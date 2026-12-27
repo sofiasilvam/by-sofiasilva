@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/Wordmark";
 import { SECTIONS, sectionLabel } from "@/lib/sections";
-import { EMAIL, NAV_LINKS, SOCIAL_LINKS, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site";
+import { EMAIL, NAV_LINKS, SOCIAL_LINKS, WHATSAPP_DISPLAY, WHATSAPP_URL, WORDMARK_TEXT } from "@/lib/site";
 
 const COPYRIGHT_YEAR = 2026;
 
@@ -30,7 +30,7 @@ export function Footer() {
     <footer id="contact" className="bg-primary px-gutter pt-16 pb-10 text-paper md:pt-[5vw] md:pb-[2.5vw]">
       <div className="grid grid-cols-2 gap-x-gutter gap-y-12 md:grid-cols-[1.6fr_1fr_1fr_auto]">
         <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
-          <Link href="/" aria-label="by.sofiasilva, home" className="w-fit">
+          <Link href="/" aria-label={`${WORDMARK_TEXT}, home`} className="w-fit">
             <Wordmark className="text-label leading-none" />
           </Link>
           <a href={`mailto:${EMAIL}`} className={`w-fit text-[0.9375rem] ${LINK_CLASSES}`}>

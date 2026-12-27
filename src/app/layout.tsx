@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { IntroScreen } from "@/components/IntroScreen";
-import { ADOBE_FONTS_KIT_URL } from "@/lib/site";
+import { ADOBE_FONTS_KIT_URL, WORDMARK_TEXT } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "by.sofiasilva",
+  title: WORDMARK_TEXT,
   description: "Graphic designer. Branding, web and UX/UI.",
 };
 
