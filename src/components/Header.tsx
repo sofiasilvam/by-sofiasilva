@@ -3,27 +3,31 @@ import { ContactButton } from "@/components/ContactButton";
 import { Wordmark } from "@/components/Wordmark";
 import { NAV_LINKS } from "@/lib/site";
 
-export function Header() {
+type HeaderProps = {
+  showWordmark?: boolean;
+};
+
+export function Header({ showWordmark = true }: HeaderProps) {
   return (
     <header className="absolute inset-x-0 top-0 z-10">
       <div className="grid h-header grid-cols-[1fr_auto] items-center px-gutter md:grid-cols-[1fr_auto_1fr]">
-        <Link
-          href="/"
-          aria-label="by.sofiasilva, home"
-          className="justify-self-start"
-        >
-          <Wordmark className="text-[1.625rem] leading-none" />
-        </Link>
+        <div className="justify-self-start">
+          {showWordmark ? (
+            <Link href="/" aria-label="by.sofiasilva, home">
+              <Wordmark className="text-[1.625rem] leading-none" />
+            </Link>
+          ) : null}
+        </div>
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-8 text-[0.9375rem]">
+          <ul className="flex gap-8 font-serif text-[1rem]">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="underline-offset-4 hover:underline"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

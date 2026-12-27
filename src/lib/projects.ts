@@ -4,8 +4,8 @@ export const CATEGORIES = [
   "Editorial design",
   "UX/UI",
   "Social media",
-  "Photography",
   "Product photography",
+  "Photography",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -113,6 +113,14 @@ export const PROJECTS: readonly Project[] = [
     discipline: "Product photography",
     credit: "Personal project",
     image: { src: "/work/activit.jpg", alt: "Activit sparkling water can among lemons and limes" },
+    galleryLayout: "portrait",
+    gallery: [
+      { src: "/work/activit/01.jpg", alt: "Three Activit cans floating over a coral pink background" },
+      { src: "/work/activit/02.jpg", alt: "Activit can among fresh lemons and limes" },
+      { src: "/work/activit/03.jpg", alt: "Activit cans on a pink pedestal" },
+      { src: "/work/activit/04.jpg", alt: "Close-up of an Activit lemon and lime can" },
+      { src: "/work/activit/05.jpg", alt: "Activit sparkling water pouring from a can" },
+    ],
   },
   {
     slug: "bento-ya",
@@ -238,9 +246,25 @@ export const PROJECTS: readonly Project[] = [
 export const projectsIn = (category: Category) =>
   PROJECTS.filter((project) => project.categories.includes(category));
 
+const HIDDEN_CATEGORIES: readonly Category[] = ["Editorial design", "Social media"];
+
 export const CATEGORIES_WITH_PROJECTS = CATEGORIES.filter(
-  (category) => projectsIn(category).length > 0,
+  (category) => !HIDDEN_CATEGORIES.includes(category) && projectsIn(category).length > 0,
 );
+
+export const CATEGORY_SHORT_LABELS: Partial<Record<Category, string>> = {
+  "Product photography": "Product photo",
+};
+
+export type CategoryFeature = { image: ProjectImage; href: string };
+
+export const CATEGORY_FEATURES: Partial<Record<Category, CategoryFeature>> = {
+  Branding: { image: { src: "/work/esse.jpg", alt: "Blue esse studio shopping bag with the lime green logo" }, href: "/work/esse-studio" },
+  Packaging: { image: { src: "/work/xicama/02.jpg", alt: "Pink Xicama Adobadas bag lying on a pile of chili jicama chips" }, href: "/work/xicama" },
+  "UX/UI": { image: { src: "/work/fixit/03.jpg", alt: "FixIt app screens on phones over a green background" }, href: "/work/fixit" },
+  "Product photography": { image: { src: "/work/activit/01.jpg", alt: "Three Activit cans floating over a coral pink background" }, href: "/work/activit" },
+  Photography: { image: { src: "/work/photography-cover.jpg", alt: "Passengers looking out of the round windows of a boat cabin" }, href: "/photography" },
+};
 
 export type CategoryCover = { image: ProjectImage; title: string; detail: string; href: string };
 
@@ -280,7 +304,7 @@ export const nextProjectWithPage = (project: Project) => {
   return withPage.length > 1 ? withPage[(index + 1) % withPage.length] : undefined;
 };
 
-const FEATURED_SLUGS = ["fixit", "haagen-dazs", "caliz-del-sol"] as const;
+const FEATURED_SLUGS = ["xicama", "activit", "fixit", "haagen-dazs"] as const;
 
 export const FEATURED_PROJECTS: readonly Project[] = FEATURED_SLUGS.flatMap((slug) =>
   PROJECTS.filter((project) => project.slug === slug),

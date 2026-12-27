@@ -6,6 +6,8 @@
   --color-ink-muted: #5c5c5c;
   --color-ink-faint: #949494;
   --color-line: rgb(0 0 0 / 0.09);
+  --color-primary: #5e0b15;
+  --color-primary-dark: #3f070e;
 
   --font-sans: "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: "neue-haas-grotesk-display", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -15,6 +17,8 @@
   --text-body--line-height: 1.5;
   --text-lead: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
   --text-lead--line-height: 1.2;
+  --text-hero: clamp(3.5rem, 1rem + 10vw, 11rem);
+  --text-hero--line-height: 1;
   --text-category: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
   --text-category--line-height: 1.05;
   --text-wordmark: calc((100vw - 2 * var(--spacing-gutter)) / var(--wordmark-em-width));
@@ -24,6 +28,7 @@
   --radius-card: 8px;
   --radius-panel: 16px;
   --radius-media: 0px;
+  --radius-pill: 999px;
 
   --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
   --spacing-header: 4.5rem;

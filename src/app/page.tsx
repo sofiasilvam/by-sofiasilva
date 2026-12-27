@@ -6,7 +6,7 @@ import { WorkSection } from "@/components/WorkSection";
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header showWordmark={false} />
       <main>
         <Hero />
         <WorkSection />

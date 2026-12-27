@@ -6,6 +6,10 @@ export const PRIMARY_CTA_LABEL = "Contact";
 export const ADOBE_FONTS_KIT_URL = "https://use.typekit.net/cka5svm.css";
 
 export const NAV_LINKS = [
+  { label: "Home", href: "/" },
   { label: "Work", href: "/#work" },
-  { label: "About", href: "/#about" },
+  { label: "About Me", href: "/#about" },
 ] as const;
+
+export const INTRO =
+  "I'm Sofia Silva, a graphic designer working in branding, packaging, UX/UI and photography. This portfolio gathers the identities, packaging, apps and photo series I have made, from Xicama, a jicama chips brand, to personal projects like esse studio and Faking a Photographer. Each project shows the final work: logos, packaging, screens and photographs.";

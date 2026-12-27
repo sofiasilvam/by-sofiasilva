@@ -5,7 +5,7 @@ export function FeaturedProjects() {
   return (
     <ol
       aria-labelledby="featured-projects"
-      className="-mx-gutter flex scroll-pl-gutter snap-x snap-mandatory gap-3 overflow-x-auto px-gutter [touch-action:pan-x] [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0"
+      className="mt-12 flex snap-x snap-mandatory gap-1 overflow-x-auto [touch-action:pan-x] [scrollbar-width:none] md:mt-16 md:grid md:grid-cols-4 md:overflow-visible"
     >
       {FEATURED_PROJECTS.map((project) => (
         <li
@@ -16,7 +16,8 @@ export function FeaturedProjects() {
             project={project}
             image={project.featuredImage ?? project.image}
             shape="featured"
-            sizes="(min-width: 768px) 33vw, 72vw"
+            captionInset
+            sizes="(min-width: 768px) 25vw, 72vw"
           />
         </li>
       ))}

@@ -66,7 +66,7 @@ export function CategoryCarousel({ category }: { category: Category }) {
                   className="object-cover"
                 />
               </div>
-              <p className="mt-3 text-[0.875rem] leading-snug">
+              <p className="mt-3 font-serif text-[0.9375rem] leading-snug">
                 <span className="block">{cover.title}</span>
                 <span className="block text-ink-muted">{cover.detail}</span>
               </p>

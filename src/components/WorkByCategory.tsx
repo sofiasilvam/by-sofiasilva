@@ -6,37 +6,18 @@ import { useState } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
 import {
   CATEGORIES_WITH_PROJECTS,
-  CATEGORY_COVERS,
+  CATEGORY_FEATURES,
+  CATEGORY_SHORT_LABELS,
   type Category,
   projectsInByHighlight,
 } from "@/lib/projects";
 
-const VISIBLE_SLOTS = 3;
-
-const SLOT_CLASSES = [
-  "col-start-1 row-start-1 self-start",
-  "col-start-5 row-start-1 self-start",
-  "col-start-5 row-start-2 self-end",
-  "col-start-1 row-start-2 self-end",
-  "col-start-2 row-start-1 self-end",
-  "col-start-4 row-start-2 self-start",
-  "col-start-4 row-start-1 self-end",
-  "col-start-2 row-start-2 self-start",
-] as const;
-
 export function WorkByCategory() {
   const [active, setActive] = useState<Category>(CATEGORIES_WITH_PROJECTS[0]);
   const [showAll, setShowAll] = useState(false);
-  const allProjects = projectsInByHighlight(active);
-  const cover = CATEGORY_COVERS[active];
-  const slotOffset = cover ? 1 : 0;
-  const hiddenCount = Math.max(
-    0,
-    allProjects.length - (VISIBLE_SLOTS - slotOffset),
-  );
-  const projects = showAll
-    ? allProjects
-    : allProjects.slice(0, allProjects.length - hiddenCount);
+  const feature = CATEGORY_FEATURES[active];
+  const projects = projectsInByHighlight(active);
+  const opensPage = feature?.href.startsWith("/photography") ?? false;
 
   const choose = (category: Category) => {
     if (category === active) return;
@@ -44,93 +25,89 @@ export function WorkByCategory() {
     setShowAll(false);
   };
 
-  const itemClass = (position: number) =>
-    `animate-card-in ${SLOT_CLASSES[position % SLOT_CLASSES.length]}`;
-
   return (
-    <>
-      <div className="grid h-[50rem] grid-cols-[minmax(0,11rem)_minmax(0,11rem)_1fr_minmax(0,11rem)_minmax(0,11rem)] grid-rows-2 gap-x-6 gap-y-12">
-        <div className="col-start-3 row-span-2 row-start-1 flex flex-col items-center justify-center">
-          <ul className="flex flex-col items-center">
-            {CATEGORIES_WITH_PROJECTS.map((category) => {
-              const isActive = category === active;
-              return (
-                <li key={category}>
-                  <button
-                    type="button"
-                    aria-pressed={isActive}
-                    aria-controls="work-projects"
-                    onClick={() => choose(category)}
-                    onMouseEnter={() => choose(category)}
-                    onFocus={() => choose(category)}
-                    className={`whitespace-nowrap font-serif text-category transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
-                      isActive ? "text-ink" : "text-ink-faint hover:text-ink"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          {cover ? (
+    <div className="mx-auto max-w-[72rem]">
+      <p className="font-serif text-[1.0625rem]">Works</p>
+      <div className="mt-12 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-16 px-[8%]">
+        <ul className="flex flex-col">
+          {CATEGORIES_WITH_PROJECTS.map((category) => {
+            const isActive = category === active;
+            return (
+              <li key={category} className="border-b border-ink-faint">
+                <button
+                  type="button"
+                  aria-pressed={isActive}
+                  aria-controls="work-feature"
+                  onClick={() => choose(category)}
+                  onMouseEnter={() => choose(category)}
+                  onFocus={() => choose(category)}
+                  className={`w-full whitespace-nowrap py-1 text-left font-serif text-category transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+                    isActive
+                      ? "font-semibold text-ink"
+                      : "text-ink-faint hover:text-ink"
+                  }`}
+                >
+                  {CATEGORY_SHORT_LABELS[category] ?? category}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <div id="work-feature" aria-live="polite" className="justify-self-center">
+          {feature ? (
             <Link
-              href={cover.href}
-              className="mt-8 text-[0.9375rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              key={active}
+              href={feature.href}
+              className="group block w-[22rem] animate-card-in"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
+                <Image
+                  src={feature.image.src}
+                  alt={feature.image.alt}
+                  fill
+                  sizes="22rem"
+                  className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]"
+                />
+              </div>
+            </Link>
+          ) : null}
+          {opensPage && feature ? (
+            <Link
+              href={feature.href}
+              className="mt-4 inline-block font-serif text-[1rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink"
             >
               {`See all ${active} projects`}
             </Link>
-          ) : hiddenCount > 0 ? (
+          ) : (
             <button
               type="button"
               aria-expanded={showAll}
-              aria-controls="work-projects"
+              aria-controls="work-all"
               onClick={() => setShowAll((value) => !value)}
-              className="mt-8 text-[0.9375rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              className="mt-4 font-serif text-[1rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               {showAll ? "Show fewer" : `See all ${active} projects`}
             </button>
-          ) : null}
+          )}
         </div>
+      </div>
+      {showAll && !opensPage ? (
         <ol
-          id="work-projects"
-          aria-live="polite"
+          id="work-all"
           aria-label={`${active} projects`}
-          className="contents"
+          className="mt-16 grid grid-cols-4 gap-6"
         >
-          {cover ? (
-            <li key={`${active}-cover`} className={itemClass(0)}>
-              <Link href={cover.href} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
-                  <Image
-                    src={cover.image.src}
-                    alt={cover.image.alt}
-                    fill
-                    sizes="11rem"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="mt-3 text-[0.875rem] leading-snug">
-                  <span className="block">{cover.title}</span>
-                  <span className="block text-ink-muted">{cover.detail}</span>
-                </p>
-              </Link>
-            </li>
-          ) : null}
-          {projects.map((project, index) => (
-            <li
-              key={`${active}-${project.slug}`}
-              className={itemClass(index + slotOffset)}
-            >
+          {projects.map((project) => (
+            <li key={`${active}-${project.slug}`} className="animate-card-in">
               <ProjectCard
                 project={project}
                 image={project.categoryImages?.[active]}
-                sizes="11rem"
+                sizes="18rem"
               />
             </li>
           ))}
         </ol>
-      </div>
-    </>
+      ) : null}
+    </div>
   );
 }
