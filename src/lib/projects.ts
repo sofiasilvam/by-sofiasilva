@@ -225,6 +225,7 @@ export const PROJECTS: readonly Project[] = [
       { src: "/work/xicama/05.jpg", alt: "Sal y Limón, Salsas Negras and Adobadas bags over a white background" },
       { src: "/work/xicama/06.jpg", alt: "Xicama mural on a street wall with the character, the logo and a bowl of chips" },
       { src: "/work/xicama/07.jpg", alt: "Olive Xicama Sal y Limón bag over a white background" },
+      { src: "/work/xicama/08.jpg", alt: "Olive Xicama Sal y Limón bag among golden jicama chips" },
     ],
   },
   {
@@ -263,7 +264,7 @@ export type CategoryFeature = { image: ProjectImage; href: string };
 
 export const CATEGORY_FEATURES: Partial<Record<Category, CategoryFeature>> = {
   Branding: { image: { src: "/work/esse.jpg", alt: "Blue esse studio shopping bag with the lime green logo" }, href: "/work/esse-studio" },
-  Packaging: { image: { src: "/work/xicama/07.jpg", alt: "Olive Xicama Sal y Limón bag over a white background" }, href: "/work/xicama" },
+  Packaging: { image: { src: "/work/xicama/08.jpg", alt: "Olive Xicama Sal y Limón bag among golden jicama chips" }, href: "/work/xicama" },
   "UX/UI": { image: { src: "/work/fixit/03.jpg", alt: "FixIt app screens on phones over a green background" }, href: "/work/fixit" },
   "Product photography": { image: { src: "/work/activit/01.jpg", alt: "Three Activit cans floating over a coral pink background" }, href: "/work/activit" },
   Photography: { image: { src: "/work/photography-cover.jpg", alt: "Passengers looking out of the round windows of a boat cabin" }, href: "/photography" },
