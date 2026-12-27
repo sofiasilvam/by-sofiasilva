@@ -5,7 +5,7 @@ export function FeaturedProjects() {
   return (
     <ol
       aria-labelledby="featured-projects"
-      className="mt-12 flex snap-x snap-mandatory gap-1 overflow-x-auto [touch-action:pan-x] [scrollbar-width:none] md:mt-16 md:grid md:grid-cols-4 md:overflow-visible"
+      className="flex snap-x snap-mandatory gap-3 overflow-x-auto [touch-action:pan-x] [scrollbar-width:none] md:grid md:grid-cols-4 md:overflow-visible"
     >
       {FEATURED_PROJECTS.map((project) => (
         <li

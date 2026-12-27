@@ -7,7 +7,7 @@ export function WorkSection() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="py-section xl:px-gutter"
+      className="py-section xl:flex xl:min-h-[100svh] xl:flex-col xl:justify-center xl:py-[8svh]"
     >
       <h2 id="work-heading" className="sr-only">
         Work

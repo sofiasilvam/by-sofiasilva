@@ -4,7 +4,7 @@ import { type Project, type ProjectImage, projectHref } from "@/lib/projects";
 
 const ASPECT_CLASSES = {
   portrait: "aspect-[4/5]",
-  featured: "aspect-[4/5] md:aspect-[6/5]",
+  featured: "aspect-[4/5] md:aspect-auto md:h-featured",
 } as const;
 
 type ProjectCardProps = {
@@ -36,7 +36,7 @@ function CardBody({
         />
       </div>
       <div
-        className={`mt-3 font-serif text-[0.9375rem] leading-snug ${captionInset ? "px-gutter md:px-6" : ""}`}
+        className={`mt-3 font-serif leading-snug ${captionInset ? "px-gutter text-[0.9375rem] md:px-8 md:text-caption" : "text-[0.9375rem]"}`}
       >
         <span className="block">{project.name}</span>
         <span className="block text-ink-muted">{project.discipline}</span>

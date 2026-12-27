@@ -26,10 +26,10 @@ export function WorkByCategory() {
   };
 
   return (
-    <div className="mx-auto max-w-[72rem]">
-      <p className="font-serif text-[1.0625rem]">Works</p>
-      <div className="mt-12 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-16 px-[8%]">
-        <ul className="flex flex-col">
+    <div className="px-works-inset">
+      <p className="font-serif text-label">Works</p>
+      <div className="mt-[8svh] flex items-start justify-between pl-[4vw]">
+        <ul className="flex w-works-list flex-col">
           {CATEGORIES_WITH_PROJECTS.map((category) => {
             const isActive = category === active;
             return (
@@ -41,7 +41,7 @@ export function WorkByCategory() {
                   onClick={() => choose(category)}
                   onMouseEnter={() => choose(category)}
                   onFocus={() => choose(category)}
-                  className={`w-full whitespace-nowrap py-1 text-left font-serif text-category transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+                  className={`w-full whitespace-nowrap pl-[1.5vw] text-left font-serif text-works transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
                     isActive
                       ? "font-semibold text-ink"
                       : "text-ink-faint hover:text-ink"
@@ -53,19 +53,19 @@ export function WorkByCategory() {
             );
           })}
         </ul>
-        <div id="work-feature" aria-live="polite" className="justify-self-center">
+        <div id="work-feature" aria-live="polite" className="w-works-image">
           {feature ? (
             <Link
               key={active}
               href={feature.href}
-              className="group block w-[22rem] animate-card-in"
+              className="group block animate-card-in"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
                 <Image
                   src={feature.image.src}
                   alt={feature.image.alt}
                   fill
-                  sizes="22rem"
+                  sizes="30vw"
                   className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.03]"
                 />
               </div>

@@ -37,7 +37,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "fixit",
     categories: ["UX/UI", "Branding"],
     name: "FixIt",
-    discipline: "UX/UI, app and landing page",
+    discipline: "UX/UI app",
     credit: "Personal project",
     image: { src: "/work/fixit.jpg", alt: "FixIt app screens on phones over a red background" },
     summary:
@@ -208,7 +208,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "xicama",
     categories: ["Branding", "Packaging"],
     name: "Xicama",
-    discipline: "Branding and packaging for jicama chips",
+    discipline: "Branding and packaging",
     credit: "Client project",
     client: "Xicama",
     summary: "Brand identity and packaging for Xicama, a new brand of jicama chips, under its tagline “¡Tu mejor snack!”. Three flavors, Sal y Limón, Salsas Negras and Adobadas, each with its own color and the same illustrated character.",
