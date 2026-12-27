@@ -105,10 +105,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-html[data-intro-seen] .intro-screen {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .intro-screen {
     display: none;

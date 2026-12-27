@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-const SEEN_KEY = "intro-seen";
 const FIRST_PAUSE_MS = 700;
 const LETTER_MS = 95;
 const FINAL_PAUSE_MS = 650;
@@ -12,20 +11,6 @@ const SECOND_FILL = ["i", "l", "v", "a"];
 const TOTAL_LETTERS = FIRST_FILL.length + SECOND_FILL.length;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-function readSeen() {
-  try {
-    return window.sessionStorage.getItem(SEEN_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
-
-function markSeen() {
-  try {
-    markSeen();
-  } catch {}
-}
-
 type Phase = "typing" | "leaving" | "done";
 
 export function IntroScreen() {
@@ -33,21 +18,13 @@ export function IntroScreen() {
   const [phase, setPhase] = useState<Phase>("typing");
 
   useEffect(() => {
-    const seen = readSeen();
-    const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches;
-    if (seen || reduced) {
-      markSeen();
-      return;
-    }
+    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
     const timers = Array.from({ length: TOTAL_LETTERS }, (_, index) =>
       window.setTimeout(() => setTyped(index + 1), FIRST_PAUSE_MS + LETTER_MS * (index + 1)),
     );
     const leaveAt = FIRST_PAUSE_MS + LETTER_MS * TOTAL_LETTERS + FINAL_PAUSE_MS;
     timers.push(
-      window.setTimeout(() => {
-        markSeen();
-        setPhase("leaving");
-      }, leaveAt),
+      window.setTimeout(() => setPhase("leaving"), leaveAt),
       window.setTimeout(() => setPhase("done"), leaveAt + FADE_MS),
     );
     return () => timers.forEach((timer) => window.clearTimeout(timer));
