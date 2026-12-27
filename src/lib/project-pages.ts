@@ -135,7 +135,14 @@ const SOURCES: readonly PageSource[] = [
     gallery: [
       full("/work/haagen-dazs/01.jpg", "Four Häagen-Dazs tubs arranged on a warm grey background"),
       full("/work/haagen-dazs.jpg", "Three Häagen-Dazs tubs stacked in a studio shot"),
+      half("/work/haagen-dazs/03.jpg", "A Caramel, Biscuit and Cream mini cup floating over a peach background"),
+      half("/work/haagen-dazs/04.jpg", "The Caramel Attraction mini cups box tilted in the air"),
       full("/work/haagen-dazs/02.jpg", "Close-up of the Vanilla Caramel Brownie tub"),
+      full("/work/haagen-dazs/05.jpg", "The Caramel Attraction mini cups box"),
+      full("/work/haagen-dazs/06.jpg", "Häagen-Dazs billboard reading Cöme get us in an underground passage"),
+      half("/work/haagen-dazs/07.jpg", "Three Häagen-Dazs stories reading The ice cream of ice creams"),
+      half("/work/haagen-dazs/09.jpg", "Häagen-Dazs Instagram post reading Thät's Dazs"),
+      full("/work/haagen-dazs/08.jpg", "Häagen-Dazs website on a laptop announcing the new collection"),
     ],
   },
   {

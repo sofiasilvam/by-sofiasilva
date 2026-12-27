@@ -21,7 +21,7 @@ const SOURCES: readonly SectionSource[] = [
   {
     slug: "branding",
     category: "Branding",
-    title: "branding",
+    title: "Branding",
     intro:
       "For me a brand starts with a character and a clear idea. From there I build the logo, the colors, the type and the pieces where people meet it, from a label to a billboard.",
     hero: { src: `${DIR}/branding-hero.jpg`, alt: "A Cáliz del Sol bottle on a set table with glasses, bread and cheese" },
@@ -37,7 +37,7 @@ const SOURCES: readonly SectionSource[] = [
   {
     slug: "packaging",
     category: "Packaging",
-    title: "packaging",
+    title: "Packaging",
     intro:
       "I design packaging to be picked up. Color, illustration and type work together so each product stands out on the shelf and still belongs to the same family.",
     hero: { src: `${DIR}/packaging-hero.jpg`, alt: "A hand holding a Xicama bag next to two more flavors on pink" },
@@ -61,7 +61,7 @@ const SOURCES: readonly SectionSource[] = [
   {
     slug: "product-photo",
     category: "Product photography",
-    title: "product photo",
+    title: "Product photo",
     intro:
       "I plan and shoot product sessions, choosing compositions, angles and color so the product is the protagonist and every image feels like the brand.",
     hero: { src: `${DIR}/product-hero.jpg`, alt: "Four Häagen-Dazs tubs arranged on a warm grey background" },
@@ -73,7 +73,7 @@ const SOURCES: readonly SectionSource[] = [
   {
     slug: "photography",
     category: "Photography",
-    title: "photography",
+    title: "Photography",
     intro:
       "Photography is how I look at people and places. I work in documentary, travel and staged series that tell a story through everyday moments.",
     hero: { src: `${DIR}/photography-hero.jpg`, alt: "Passengers looking out of the round windows of a boat cabin" },
