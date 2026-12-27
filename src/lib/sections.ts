@@ -1,4 +1,4 @@
-import { type Category, type Project, type ProjectImage, findProject } from "@/lib/projects";
+import { CATEGORY_SHORT_LABELS, type Category, type Project, type ProjectImage, findProject } from "@/lib/projects";
 
 export type SectionItem = { project: Project; image: ProjectImage };
 
@@ -100,4 +100,11 @@ export const findSection = (slug: string) => SECTIONS.find((section) => section.
 export const sectionHref = (category: Category) => {
   const section = SECTIONS.find((item) => item.category === category);
   return section ? `/work/${section.slug}` : undefined;
+};
+
+export const sectionLabel = (section: Section) => CATEGORY_SHORT_LABELS[section.category] ?? section.category;
+
+export const nextSection = (slug: string) => {
+  const index = SECTIONS.findIndex((section) => section.slug === slug);
+  return index === -1 ? undefined : SECTIONS[(index + 1) % SECTIONS.length];
 };

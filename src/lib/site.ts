@@ -13,3 +13,8 @@ export const NAV_LINKS = [
 
 export const INTRO =
   "I'm Sofia Silva, a graphic designer working in branding, packaging, UX/UI and photography. I build visual identities and the pieces that carry them, from logos and packaging to apps and photo series. Here you'll find a selection of that work, shown as final pieces.";
+
+export const SOCIAL_LINKS: readonly { label: string; href?: string }[] = [
+  { label: "Instagram" },
+  { label: "LinkedIn" },
+];

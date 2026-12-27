@@ -66,11 +66,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <PageGallery images={gallery} />
         {next && next.project.slug !== slug ? (
           <nav aria-label="Next project" className="px-gutter pt-section">
-            <Link
-              href={`/project/${next.project.slug}`}
-              className="font-serif text-category transition-colors duration-200 ease-out-soft hover:text-ink-muted"
-            >
-              {next.project.name}
+            <Link href={`/project/${next.project.slug}`} className="group inline-flex flex-col gap-2">
+              <span className="text-[0.9375rem] text-ink-muted">Next project</span>
+              <span className="font-serif text-category transition-colors duration-200 ease-out-soft group-hover:text-ink-muted">
+                {next.project.name}
+              </span>
             </Link>
           </nav>
         ) : null}

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { ImageHero } from "@/components/ImageHero";
 import { projectPageHref } from "@/lib/project-pages";
-import { SECTIONS, findSection } from "@/lib/sections";
+import { SECTIONS, findSection, nextSection, sectionLabel } from "@/lib/sections";
 
 type PageProps = { params: Promise<{ category: string }> };
 
@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function SectionPage({ params }: PageProps) {
   const section = findSection((await params).category);
   if (!section) notFound();
+  const next = nextSection(section.slug);
 
   return (
     <>
@@ -47,6 +48,16 @@ export default async function SectionPage({ params }: PageProps) {
             ))}
           </ul>
         </section>
+        {next ? (
+          <nav aria-label="Next section" className="px-gutter pt-section md:px-overlay-inset">
+            <Link
+              href={`/work/${next.slug}`}
+              className="font-serif text-category transition-colors duration-200 ease-out-soft hover:text-ink-muted"
+            >
+              Go to “{sectionLabel(next)}” <span aria-hidden="true">→</span>
+            </Link>
+          </nav>
+        ) : null}
       </main>
     </>
   );
