@@ -80,6 +80,7 @@
   --spacing-section-item: 52vw;
   --spacing-hero-peek: 18svh;
   --spacing-hero-gap: 9svh;
+  --spacing-hero-gap-sm: 4svh;
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
 
   --wordmark-em-width: 4.94;

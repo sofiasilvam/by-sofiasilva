@@ -4,8 +4,8 @@ import { TypingWordmark } from "@/components/TypingWordmark";
 export function Hero() {
   return (
     <section className="flex flex-col">
-      <div className="flex min-h-[calc(100svh-var(--spacing-hero-peek))] flex-col items-center justify-center px-gutter pt-header md:justify-end md:pb-hero-gap text-center md:pt-header-lg">
-        <h1 className="whitespace-nowrap text-hero tracking-[-0.02em]">
+      <div className="flex min-h-[calc(100svh-var(--spacing-hero-peek))] flex-col items-center justify-end px-gutter pb-hero-gap-sm pt-header text-center md:pb-hero-gap md:pt-header-lg">
+        <h1 className="whitespace-nowrap text-wordmark tracking-[-0.02em] md:text-hero">
           <TypingWordmark />
         </h1>
       </div>
