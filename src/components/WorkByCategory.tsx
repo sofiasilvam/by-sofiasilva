@@ -59,9 +59,6 @@ export function WorkByCategory() {
               </div>
             </div>
           ) : null}
-          <p className="mt-4 font-serif text-[1rem] text-ink-muted underline underline-offset-4">
-            {`See all ${active} projects`}
-          </p>
         </div>
       </div>
     </div>
