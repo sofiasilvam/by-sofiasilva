@@ -12,6 +12,20 @@ const SECOND_FILL = ["i", "l", "v", "a"];
 const TOTAL_LETTERS = FIRST_FILL.length + SECOND_FILL.length;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
+function readSeen() {
+  try {
+    return window.sessionStorage.getItem(SEEN_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function markSeen() {
+  try {
+    markSeen();
+  } catch {}
+}
+
 type Phase = "typing" | "leaving" | "done";
 
 export function IntroScreen() {
@@ -19,10 +33,10 @@ export function IntroScreen() {
   const [phase, setPhase] = useState<Phase>("typing");
 
   useEffect(() => {
-    const seen = window.sessionStorage.getItem(SEEN_KEY) !== null;
+    const seen = readSeen();
     const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches;
     if (seen || reduced) {
-      window.sessionStorage.setItem(SEEN_KEY, "1");
+      markSeen();
       return;
     }
     const timers = Array.from({ length: TOTAL_LETTERS }, (_, index) =>
@@ -31,7 +45,7 @@ export function IntroScreen() {
     const leaveAt = FIRST_PAUSE_MS + LETTER_MS * TOTAL_LETTERS + FINAL_PAUSE_MS;
     timers.push(
       window.setTimeout(() => {
-        window.sessionStorage.setItem(SEEN_KEY, "1");
+        markSeen();
         setPhase("leaving");
       }, leaveAt),
       window.setTimeout(() => setPhase("done"), leaveAt + FADE_MS),
