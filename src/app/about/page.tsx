@@ -67,7 +67,7 @@ export default function AboutPage() {
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
-            <div className="mt-16 grid gap-x-gutter gap-y-12 sm:grid-cols-2 md:mt-[11.5vw] md:grid-cols-3 md:gap-y-[6vw]">
+            <div className="mt-16 grid gap-x-gutter gap-y-12 md:mt-[11.5vw] md:grid-cols-3 md:gap-y-[6vw]">
               {ABOUT_BLOCKS.map((block) => (
                 <div key={block.title}>
                   <h2 className="text-about-heading font-semibold uppercase">{block.title}</h2>

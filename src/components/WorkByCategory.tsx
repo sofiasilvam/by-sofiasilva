@@ -18,10 +18,10 @@ export function WorkByCategory() {
   };
 
   return (
-    <div className="px-gutter lg:px-works-inset">
+    <div className="px-gutter md:px-works-inset">
       <p className="font-serif text-label">Works</p>
-      <div className="mt-8 flex flex-col gap-10 lg:mt-[8svh] lg:flex-row lg:items-start lg:justify-between lg:pl-[4vw]">
-        <ul className="flex flex-col lg:w-works-list">
+      <div className="mt-8 flex flex-col gap-10 md:mt-[8svh] md:flex-row md:items-start md:justify-between md:pl-[4vw]">
+        <ul className="flex flex-col md:w-works-list">
           {CATEGORIES_WITH_PROJECTS.map((category) => {
             const isActive = category === active;
             return (
@@ -33,7 +33,7 @@ export function WorkByCategory() {
                   onClick={() => choose(category)}
                   onMouseEnter={() => choose(category)}
                   onFocus={() => choose(category)}
-                  className={`w-full whitespace-nowrap pl-[1.5vw] text-left font-serif text-[2.25rem] leading-[1.3] transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink lg:text-works ${
+                  className={`w-full whitespace-nowrap pl-[1.5vw] text-left font-serif text-[2.25rem] leading-[1.3] transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:text-works ${
                     isActive
                       ? "font-semibold text-ink"
                       : "text-ink-faint hover:text-ink"
@@ -45,7 +45,7 @@ export function WorkByCategory() {
             );
           })}
         </ul>
-        <div id="work-feature" aria-live="polite" className="lg:w-works-image">
+        <div id="work-feature" aria-live="polite" className="md:w-works-image">
           {feature ? (
             <div key={active} className="animate-card-in">
               <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
@@ -59,6 +59,9 @@ export function WorkByCategory() {
               </div>
             </div>
           ) : null}
+          <p className="mt-4 font-serif text-[1rem] text-ink-muted underline underline-offset-4">
+            {`See all ${active} projects`}
+          </p>
         </div>
       </div>
     </div>
