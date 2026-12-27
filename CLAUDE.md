@@ -86,3 +86,4 @@ All values live in `src/app/globals.css` (`@theme`). Do not add ad-hoc colors, s
 | 2026-12-27 | White contact block removed from project pages; the red footer is the only one. Footer gets the WhatsApp link under the email and is the target of the header Contact on project pages | Sofia: "elimina el doble footer, solo deja el rojo". WhatsApp is the site's one action, so it stays in the footer |
 | 2026-12-27 | Section titles capitalized everywhere: Branding, Packaging, UX/UI, Product photo, Photography (hero title, back link on project pages) | Sofia's choice; replaces the lowercase titles |
 | 2026-12-27 | Häagen-Dazs gallery completed from her Professional Project PDF: floating cup, tilted box, box shot, "Cöme get us" billboard, stories, Instagram post, website on a laptop | Sofia: the intro mentions pieces that were missing |
+| 2026-12-27 | Home section label "Works" renamed "Work" | Sofia: "se dice work" |

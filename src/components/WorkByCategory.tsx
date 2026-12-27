@@ -75,7 +75,7 @@ export function WorkByCategory() {
 
   return (
     <div className="px-gutter md:px-works-inset">
-      <p className="font-serif text-label">Works</p>
+      <p className="font-serif text-label">Work</p>
       <div className="mt-8 flex flex-col gap-10 md:mt-[8svh] md:flex-row md:items-start md:justify-between md:pl-[4vw]">
         <ul className="flex flex-col md:w-works-list" onMouseMove={trackPointer}>
           {CATEGORIES_WITH_PROJECTS.map((category) => {

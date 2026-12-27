@@ -31,7 +31,7 @@ export function ImageHero({ image, title, children, backHref, wide = false, obje
         {backHref ? (
           <Link
             href={backHref}
-            aria-label="Back to Works"
+            aria-label="Back to Work"
             className="absolute left-gutter top-5 size-8 text-paper md:left-overlay-inset md:top-[3.5vw] md:size-[2.4vw] md:min-h-6 md:min-w-6"
           >
             <BackArrow />
