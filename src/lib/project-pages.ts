@@ -117,15 +117,7 @@ const SOURCES: readonly PageSource[] = [
     summary:
       "Product photography for the sparkling water brand Activit. I planned, shot and edited the session, using lighting, composition and color to present the can in an appealing way, then used the photos to design promotional posters and advertising mockups.",
     gallery: [
-      full("/work/activit/10.jpg", "An Activit lemon and lime can lying on a pink background"),
-      tall("/work/activit/11.jpg", "An Activit can tilted over an orange, a lemon and a lime on pink"),
-      tall("/work/activit/12.jpg", "An Activit can standing in soft grey light"),
       tall("/work/activit/01.jpg", "Three Activit cans floating over a coral pink background"),
-      tall("/work/activit/07.jpg", "Activit cans floating over magenta"),
-      tall("/work/activit/08.jpg", "Three Activit cans with water drops on lilac"),
-      tall("/work/activit/09.jpg", "An Activit can on a bed of lemons and limes"),
-      tall("/work/activit/13.jpg", "Two Activit cans with orange slices and a juice splash"),
-      tall("/work/activit/14.jpg", "An Activit can resting on ice"),
       tall("/work/activit/03.jpg", "Activit cans on a pink pedestal"),
       tall("/work/activit/04.jpg", "Close-up of an Activit lemon and lime can"),
       tall("/work/activit/02.jpg", "Activit can among fresh lemons and limes"),
@@ -135,7 +127,6 @@ const SOURCES: readonly PageSource[] = [
       half("/work/activit/16.jpg", "Three phones showing Activit social media posts on green"),
       half("/work/activit/17.jpg", "Two phones showing Activit posts on yellow"),
       full("/work/activit/18.jpg", "Activit Fresh Burst billboard on a tiled wall"),
-      full("/work/activit/19.jpg", "A row of Activit posters on a street wall"),
     ],
   },
   {
