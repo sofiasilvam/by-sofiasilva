@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContactBlock } from "@/components/ContactBlock";
 import { Header } from "@/components/Header";
 import { PageGallery } from "@/components/PageGallery";
 import { PROJECT_PAGES, findProjectPage, nextProjectPage } from "@/lib/project-pages";
@@ -65,7 +64,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
         <PageGallery images={gallery} />
         {next && next.project.slug !== slug ? (
-          <nav aria-label="Next project" className="px-gutter pt-section">
+          <nav aria-label="Next project" className="px-gutter py-section">
             <Link href={`/project/${next.project.slug}`} className="group inline-flex flex-col gap-2">
               <span className="text-[0.9375rem] text-ink-muted">Next project</span>
               <span className="font-serif text-category transition-colors duration-200 ease-out-soft group-hover:text-ink-muted">
@@ -74,9 +73,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </Link>
           </nav>
         ) : null}
-        <div className="mt-section">
-          <ContactBlock />
-        </div>
       </main>
     </>
   );

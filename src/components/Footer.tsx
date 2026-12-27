@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/Wordmark";
 import { SECTIONS, sectionLabel } from "@/lib/sections";
-import { EMAIL, NAV_LINKS, SOCIAL_LINKS } from "@/lib/site";
+import { EMAIL, NAV_LINKS, SOCIAL_LINKS, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site";
 
 const COPYRIGHT_YEAR = 2026;
 
@@ -27,14 +27,17 @@ function SocialIcon({ label }: { label: string }) {
 
 export function Footer() {
   return (
-    <footer className="bg-primary px-gutter pt-16 pb-10 text-paper md:pt-[5vw] md:pb-[2.5vw]">
+    <footer id="contact" className="bg-primary px-gutter pt-16 pb-10 text-paper md:pt-[5vw] md:pb-[2.5vw]">
       <div className="grid grid-cols-2 gap-x-gutter gap-y-12 md:grid-cols-[1.6fr_1fr_1fr_auto]">
-        <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
+        <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
           <Link href="/" aria-label="by.sofiasilva, home" className="w-fit">
             <Wordmark className="text-label leading-none" />
           </Link>
           <a href={`mailto:${EMAIL}`} className={`w-fit text-[0.9375rem] ${LINK_CLASSES}`}>
             {EMAIL}
+          </a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`w-fit text-[0.9375rem] ${LINK_CLASSES}`}>
+            WhatsApp {WHATSAPP_DISPLAY}
           </a>
         </div>
         <nav aria-labelledby="footer-menu" className="flex flex-col gap-4 text-[0.9375rem]">
