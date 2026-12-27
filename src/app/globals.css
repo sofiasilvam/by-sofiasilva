@@ -40,9 +40,10 @@
   --text-overlay: clamp(0.9375rem, 1vw, 1.25rem);
   --text-overlay--line-height: 1.5;
   --color-scrim: rgb(0 0 0 / 0.45);
+  --color-scrim-soft: rgb(0 0 0 / 0.22);
   --text-category: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
   --text-category--line-height: 1.05;
-  --text-splash: min(10vw, 22svh);
+  --text-splash: calc(var(--spacing-splash-frame) * 0.17);
   --text-splash--line-height: 1;
   --text-wordmark: calc((100vw - 2 * var(--spacing-gutter)) / var(--wordmark-em-width));
   --text-wordmark--line-height: 0.9;
@@ -73,6 +74,7 @@
   --spacing-overlay-text: 46vw;
   --spacing-overlay-text-wide: 56vw;
   --spacing-featured: min(20.8vw, 29svh);
+  --spacing-splash-frame: clamp(11rem, 15vw, 16rem);
   --spacing-hero-peek: 18svh;
   --spacing-hero-gap: 9svh;
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
@@ -80,6 +82,7 @@
   --wordmark-em-width: 4.6;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
 
   --animate-card-in: card-in 0.5s var(--ease-out-soft) both;
 
@@ -105,6 +108,25 @@ body {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
   -webkit-font-smoothing: antialiased;
+}
+
+
+.splash-clip {
+  --frame-x: calc(50% - var(--spacing-splash-frame) / 2);
+  --frame-y: calc(50% - var(--spacing-splash-frame) * 2 / 3);
+  clip-path: inset(var(--frame-y) var(--frame-x));
+}
+
+.splash-clip[data-open] {
+  clip-path: inset(0);
+}
+
+.splash-strip {
+  clip-path: inset(100% 0 0 0);
+}
+
+.splash-strip[data-shown] {
+  clip-path: inset(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
