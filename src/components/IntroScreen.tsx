@@ -21,7 +21,18 @@ export function IntroScreen() {
   const [phase, setPhase] = useState<Phase>("frame");
 
   useEffect(() => {
-    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
+    if (window.location.hash) {
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+    }
+    window.scrollTo(0, 0);
+    window.history.scrollRestoration = "auto";
+    const restartAtTop = () => {
+      window.history.scrollRestoration = "manual";
+    };
+    window.addEventListener("beforeunload", restartAtTop);
+    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+      return () => window.removeEventListener("beforeunload", restartAtTop);
+    }
     const timers = SPLASH_IMAGES.map((_, index) =>
       window.setTimeout(() => setShown(index + 1), START_DELAY_MS + STEP_MS * index),
     );
@@ -32,7 +43,10 @@ export function IntroScreen() {
       window.setTimeout(() => setPhase("leaving"), leaveAt),
       window.setTimeout(() => setPhase("done"), leaveAt + FADE_MS),
     );
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
+    return () => {
+      window.removeEventListener("beforeunload", restartAtTop);
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
   }, []);
 
   if (phase === "done") return null;
