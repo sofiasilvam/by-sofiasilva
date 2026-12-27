@@ -12,7 +12,7 @@ export function ContactBlock() {
         Contact
       </h2>
       <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-        <ContactButton />
+        <ContactButton href={WHATSAPP_URL} external />
         <ul className="flex flex-col gap-1 text-[0.9375rem] md:items-end">
           <li>
             <a

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { ImageHero } from "@/components/ImageHero";
+import { projectPageHref } from "@/lib/project-pages";
 import { SECTIONS, findSection } from "@/lib/sections";
 
 type PageProps = { params: Promise<{ category: string }> };
@@ -31,14 +33,16 @@ export default async function SectionPage({ params }: PageProps) {
           <ul className="mt-12 flex flex-col gap-12 md:mt-[5vw] md:gap-[5vw]">
             {section.items.map(({ project, image }) => (
               <li key={project.slug}>
+                <Link href={projectPageHref(project.slug) ?? `/work/${section.slug}`} className="group block">
                 <div className="relative aspect-[3/2] overflow-hidden bg-line">
-                  <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" />
+                  <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]" />
                 </div>
                 <div className="mt-3 px-gutter font-serif text-[0.9375rem] leading-snug md:mt-[1vw] md:px-overlay-inset md:text-caption">
                   <span className="block">{project.name}</span>
                   <span className="block text-ink-muted">{project.discipline}</span>
                   <span className="block text-ink-muted">{project.credit}</span>
                 </div>
+                </Link>
               </li>
             ))}
           </ul>

@@ -5,9 +5,10 @@ import { NAV_LINKS } from "@/lib/site";
 
 type HeaderProps = {
   showWordmark?: boolean;
+  contactHref?: string;
 };
 
-export function Header({ showWordmark = true }: HeaderProps) {
+export function Header({ showWordmark = true, contactHref }: HeaderProps) {
   return (
     <header className="absolute inset-x-0 top-0 z-10">
       <div className={`grid grid-cols-[1fr_auto] items-center gap-y-3 px-gutter md:h-header-lg md:grid-cols-[1fr_auto_1fr] ${showWordmark ? "py-5 md:py-0" : "h-header"}`}>
@@ -33,7 +34,7 @@ export function Header({ showWordmark = true }: HeaderProps) {
           </ul>
         </nav>
         <div className="justify-self-end max-md:col-start-2 max-md:row-start-1 md:col-start-3 md:row-start-1">
-          <ContactButton />
+          <ContactButton href={contactHref} />
         </div>
       </div>
     </header>

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { projectPageHref } from "@/lib/project-pages";
 import type { Project, ProjectImage } from "@/lib/projects";
 
 const ASPECT_CLASSES = {
@@ -46,9 +48,17 @@ function CardBody({
 }
 
 export function ProjectCard(props: ProjectCardProps) {
+  const href = projectPageHref(props.project.slug);
+  if (!href) {
+    return (
+      <div className="group block">
+        <CardBody {...props} />
+      </div>
+    );
+  }
   return (
-    <div className="group block">
+    <Link href={href} className="group block">
       <CardBody {...props} />
-    </div>
+    </Link>
   );
 }
