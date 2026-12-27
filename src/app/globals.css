@@ -42,6 +42,8 @@
   --color-scrim: rgb(0 0 0 / 0.45);
   --text-category: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
   --text-category--line-height: 1.05;
+  --text-splash: min(10vw, 22svh);
+  --text-splash--line-height: 1;
   --text-wordmark: calc((100vw - 2 * var(--spacing-gutter)) / var(--wordmark-em-width));
   --text-wordmark--line-height: 0.9;
 
@@ -103,7 +105,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+html[data-intro-seen] .intro-screen {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .intro-screen {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
