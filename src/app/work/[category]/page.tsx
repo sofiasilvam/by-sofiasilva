@@ -32,18 +32,24 @@ export default async function SectionPage({ params }: PageProps) {
           <p>{section.intro}</p>
         </ImageHero>
         <section aria-label={`${section.category} projects`}>
-          <ul className="mt-12 flex flex-col gap-12 md:mt-[5vw] md:gap-[5vw]">
+          <ul className="mt-12 flex flex-col items-center gap-12 px-gutter md:mt-[5vw] md:gap-[2vw] md:px-0">
             {section.items.map(({ project, image }) => (
-              <li key={project.slug}>
-                <Link href={projectPageHref(project.slug) ?? `/work/${section.slug}`} className="group block">
-                <div className="relative aspect-[3/2] overflow-hidden bg-line">
-                  <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]" />
-                </div>
-                <div className="mt-3 px-gutter font-serif text-[0.9375rem] leading-snug md:mt-[1vw] md:px-overlay-inset md:text-caption">
-                  <span className="block">{project.name}</span>
-                  <span className="block text-ink-muted">{project.discipline}</span>
-                  <span className="block text-ink-muted">{project.credit}</span>
-                </div>
+              <li key={project.slug} className="w-full md:w-section-item">
+                <Link href={projectPageHref(project.slug) ?? `/work/${section.slug}`} className="section-item-media group block">
+                  <div className="relative aspect-[3/2] overflow-hidden bg-line">
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(min-width: 640px) 52vw, 100vw"
+                      className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="mt-3 font-serif text-[0.9375rem] leading-snug md:mt-[0.8vw] md:text-caption">
+                    <span className="block">{project.name}</span>
+                    <span className="block text-ink-muted">{project.discipline}</span>
+                    <span className="block text-ink-muted">{project.credit}</span>
+                  </div>
                 </Link>
               </li>
             ))}
