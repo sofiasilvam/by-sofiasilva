@@ -1,32 +1,38 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
-import { ImageHero } from "@/components/ImageHero";
-import { ABOUT_BLOCKS, ABOUT_PARAGRAPHS, ABOUT_PHOTO, type AboutBlock } from "@/lib/about";
+import { ABOUT_BLOCKS, ABOUT_PARAGRAPHS, ABOUT_TITLE, type AboutBlock } from "@/lib/about";
 
 export const metadata: Metadata = {
   title: "About me, by.sofiasilva",
 };
 
+const BLOCKS_PER_ROW = 3;
+
 function BlockBody({ block }: { block: AboutBlock }) {
   if (block.kind === "list") {
     return (
-      <ul className="list-disc pl-[1.1em]">
+      <ul className={block.columns ? "columns-2 gap-x-[1.5em]" : ""}>
         {block.items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item} className="break-inside-avoid">{item}</li>
         ))}
       </ul>
     );
   }
   return (
-    <div className="flex flex-col gap-[1.6em]">
+    <div className="flex flex-col gap-[1.4em]">
       {block.entries.map((entry) => (
         <div key={entry.dates}>
-          <p className="text-[0.75em]">{entry.dates}</p>
-          {entry.lines.map((line) => (
+          <p className="text-ink-muted">{entry.dates}</p>
+          {entry.titles.map((line) => (
+            <p key={line} className="font-semibold">
+              {line}
+            </p>
+          ))}
+          {entry.details?.map((line) => (
             <p key={line}>{line}</p>
           ))}
           {entry.bullets ? (
-            <ul className="list-disc pl-[1.1em]">
+            <ul className="mt-[0.5em] list-disc pl-[1.1em]">
               {entry.bullets.map((bullet) => (
                 <li key={bullet}>{bullet}</li>
               ))}
@@ -38,31 +44,49 @@ function BlockBody({ block }: { block: AboutBlock }) {
   );
 }
 
+function BlockRow({ blocks, first }: { blocks: readonly AboutBlock[]; first: boolean }) {
+  return (
+    <div className={`grid md:grid-cols-3 ${first ? "" : "md:border-t md:border-line"}`}>
+      {blocks.map((block, index) => (
+        <div
+          key={block.title}
+          className={`border-t border-line py-10 md:border-t-0 md:py-[3.2vw] ${
+            index === 0 ? "md:pr-[3vw]" : "md:border-l md:border-line md:px-[3vw]"
+          }`}
+        >
+          <h2 className="text-about-body font-semibold uppercase">{block.title}</h2>
+          <div className="mt-[1.1em] text-about-item">
+            <BlockBody block={block} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function AboutPage() {
+  const rows = Array.from({ length: Math.ceil(ABOUT_BLOCKS.length / BLOCKS_PER_ROW) }, (_, index) =>
+    ABOUT_BLOCKS.slice(index * BLOCKS_PER_ROW, (index + 1) * BLOCKS_PER_ROW),
+  );
   return (
     <>
       <Header />
-      <main className="pt-header-stacked pb-section md:pt-header-lg">
-        <ImageHero image={ABOUT_PHOTO} title="about me" objectPosition="object-[78%_50%] md:object-center" wide>
-          <div className="flex flex-col">
+      <main className="px-gutter pt-header-stacked pb-section font-serif md:px-about-inset md:pt-header-lg">
+        <section aria-labelledby="page-title" className="pt-10 md:pt-[4vw]">
+          <p className="text-about-item text-ink-muted">About me</p>
+          <h1 id="page-title" className="mt-[0.15em] text-about">
+            {ABOUT_TITLE}
+          </h1>
+          <div className="mt-[1.4em] flex max-w-[44em] flex-col gap-[1em] text-about-body">
             {ABOUT_PARAGRAPHS.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
           </div>
-        </ImageHero>
-        <section aria-label="Background" className="font-serif">
-          <div className="px-gutter md:px-about-inset">
-            <div className="mt-16 grid gap-x-gutter gap-y-12 md:mt-[7vw] md:grid-cols-3 md:gap-y-[6vw]">
-              {ABOUT_BLOCKS.map((block) => (
-                <div key={block.title}>
-                  <h2 className="text-about-heading font-semibold uppercase">{block.title}</h2>
-                  <div className="mt-[1.2em] text-about-item">
-                    <BlockBody block={block} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        </section>
+        <section aria-label="Background" className="mt-14 md:mt-[5vw]">
+          {rows.map((blocks, index) => (
+            <BlockRow key={blocks[0].title} blocks={blocks} first={index === 0} />
+          ))}
         </section>
       </main>
     </>

@@ -1,9 +1,4 @@
-export const ABOUT_PHOTO = {
-  src: "/about/sofia.jpg",
-  alt: "Sofia Silva lying on a stone balustrade in a park in autumn",
-  width: 3000,
-  height: 2000,
-} as const;
+export const ABOUT_TITLE = "I’m Sofia Silva.";
 
 export const ABOUT_PARAGRAPHS = [
   "I am currently a third-year Graphic Design student, driven by curiosity and a strong desire to explore visual communication from both a conceptual and human perspective. I was born and raised in Mexico, where I spent most of my life before making the decision to fully commit to a career in design.",
@@ -12,13 +7,14 @@ export const ABOUT_PARAGRAPHS = [
 
 export type AboutEntry = {
   dates: string;
-  lines: readonly string[];
+  titles: readonly string[];
+  details?: readonly string[];
   bullets?: readonly string[];
 };
 
 export type AboutBlock =
   | { title: string; kind: "entries"; entries: readonly AboutEntry[] }
-  | { title: string; kind: "list"; items: readonly string[] };
+  | { title: string; kind: "list"; items: readonly string[]; columns?: number };
 
 export const ABOUT_BLOCKS: readonly AboutBlock[] = [
   {
@@ -27,15 +23,13 @@ export const ABOUT_BLOCKS: readonly AboutBlock[] = [
     entries: [
       {
         dates: "2024 – 2028",
-        lines: [
-          "UDIT – Universidad de Diseño, Innovación y Tecnología",
-          "Bachelor’s Degree in Graphic Design",
-          "Madrid, Spain",
-        ],
+        titles: ["UDIT – Universidad de Diseño, Innovación y Tecnología"],
+        details: ["Bachelor’s Degree in Graphic Design", "Madrid, Spain"],
       },
       {
         dates: "2021 – 2024",
-        lines: ["Tecnológico de Monterrey", "High School", "State of Mexico, Mexico"],
+        titles: ["Tecnológico de Monterrey", "High School"],
+        details: ["State of Mexico, Mexico"],
       },
     ],
   },
@@ -45,7 +39,7 @@ export const ABOUT_BLOCKS: readonly AboutBlock[] = [
     entries: [
       {
         dates: "January 2025 – Present",
-        lines: ["Data Evolution – Mexico", "Marketing & Design Department"],
+        titles: ["Data Evolution – Mexico", "Marketing & Design Department"],
         bullets: [
           "Graphic design for marketing and branding initiatives",
           "Visual content creation for digital channels",
@@ -72,6 +66,7 @@ export const ABOUT_BLOCKS: readonly AboutBlock[] = [
   {
     title: "Software",
     kind: "list",
+    columns: 2,
     items: [
       "Adobe Illustrator",
       "Adobe Photoshop",
