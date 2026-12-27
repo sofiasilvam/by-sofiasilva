@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { type Project, type ProjectImage, projectHref } from "@/lib/projects";
+import type { Project, ProjectImage } from "@/lib/projects";
 
 const ASPECT_CLASSES = {
   portrait: "aspect-[4/5]",
@@ -47,17 +46,9 @@ function CardBody({
 }
 
 export function ProjectCard(props: ProjectCardProps) {
-  const { project } = props;
-  if (!project.gallery) {
-    return (
-      <div className="group block">
-        <CardBody {...props} />
-      </div>
-    );
-  }
   return (
-    <Link href={projectHref(project)} className="group block">
+    <div className="group block">
       <CardBody {...props} />
-    </Link>
+    </div>
   );
 }

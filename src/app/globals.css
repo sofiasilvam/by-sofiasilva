@@ -25,6 +25,14 @@
   --text-caption: clamp(1rem, 1.3vw, 1.5rem);
   --text-intro: clamp(1rem, 1.05vw, 1.25rem);
   --text-label: clamp(1.5rem, 2.3vw, 2.75rem);
+  --text-about: clamp(4.5rem, 11.5vw, 13rem);
+  --text-about--line-height: 1;
+  --text-about-heading: clamp(1.75rem, 2.5vw, 3rem);
+  --text-about-heading--line-height: 1.1;
+  --text-about-body: clamp(1.0625rem, 1.4vw, 1.625rem);
+  --text-about-body--line-height: 1.45;
+  --text-about-item: clamp(1rem, 1.15vw, 1.375rem);
+  --text-about-item--line-height: 1.4;
   --text-category: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
   --text-category--line-height: 1.05;
   --text-wordmark: calc((100vw - 2 * var(--spacing-gutter)) / var(--wordmark-em-width));
@@ -38,6 +46,7 @@
 
   --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
   --spacing-header: 4.5rem;
+  --spacing-header-stacked: 7.5rem;
   --spacing-header-lg: clamp(4.5rem, 7.2vw, 8rem);
   --spacing-control: 2.75rem;
   --spacing-strip-card: 72vw;
@@ -50,6 +59,7 @@
   --spacing-works-list: 37vw;
   --spacing-works-image: 30vw;
   --spacing-intro: 48vw;
+  --spacing-about-inset: 9.8vw;
   --spacing-featured: min(20.8vw, 29svh);
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
 

@@ -8,7 +8,7 @@ export const ADOBE_FONTS_KIT_URL = "https://use.typekit.net/cka5svm.css";
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/#work" },
-  { label: "About Me", href: "/#about" },
+  { label: "About Me", href: "/about" },
 ] as const;
 
 export const INTRO =
