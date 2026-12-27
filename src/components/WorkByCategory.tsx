@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { type MouseEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 import {
   CATEGORIES_WITH_PROJECTS,
   CATEGORY_FEATURES,
   CATEGORY_SHORT_LABELS,
   type Category,
 } from "@/lib/projects";
+import { sectionHref } from "@/lib/sections";
 
 const HOVER_INTENT_MS = 120;
 
@@ -32,6 +34,8 @@ export function WorkByCategory() {
   const pointer = useRef<{ previous?: Pointer; current?: Pointer }>({});
   const feature = CATEGORY_FEATURES[active];
   const activeLabel = CATEGORY_SHORT_LABELS[active] ?? active;
+  const activeHref = sectionHref(active) ?? "/#work";
+  const lastPointer = useRef<string>("mouse");
 
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
 
@@ -78,29 +82,36 @@ export function WorkByCategory() {
             const isActive = category === active;
             return (
               <li key={category} className="border-b border-ink-faint">
-                <button
-                  type="button"
-                  aria-pressed={isActive}
-                  aria-controls="work-feature"
-                  onClick={() => choose(category)}
+                <Link
+                  href={sectionHref(category) ?? "/#work"}
+                  aria-current={isActive ? "true" : undefined}
+                  onPointerDown={(event: PointerEvent) => {
+                    lastPointer.current = event.pointerType;
+                  }}
+                  onClick={(event) => {
+                    if (lastPointer.current === "touch" && !isActive) {
+                      event.preventDefault();
+                      choose(category);
+                    }
+                  }}
                   onMouseEnter={() => chooseOnRest(category)}
                   onMouseLeave={cancelRest}
                   onFocus={() => choose(category)}
-                  className={`w-full whitespace-nowrap pl-[1.5vw] text-left font-serif text-[2.25rem] leading-[1.3] transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:text-works ${
+                  className={`block w-full whitespace-nowrap pl-[1.5vw] text-left font-serif text-[2.25rem] leading-[1.3] transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:text-works ${
                     isActive
                       ? "font-semibold text-ink"
                       : "text-ink-faint hover:text-ink"
                   }`}
                 >
                   {CATEGORY_SHORT_LABELS[category] ?? category}
-                </button>
+                </Link>
               </li>
             );
           })}
         </ul>
         <div id="work-feature" ref={featureRef} aria-live="polite" className="md:w-works-image">
           {feature ? (
-            <div key={active} className="animate-card-in">
+            <Link key={active} href={activeHref} className="block animate-card-in" aria-label={`${activeLabel} projects`}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
                 <Image
                   src={feature.image.src}
@@ -110,11 +121,14 @@ export function WorkByCategory() {
                   className="object-cover"
                 />
               </div>
-            </div>
+            </Link>
           ) : null}
-          <p className="mt-4 font-serif text-[1rem] text-ink-muted underline underline-offset-4">
+          <Link
+            href={activeHref}
+            className="mt-4 inline-block font-serif text-[1rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink"
+          >
             {`See all ${activeLabel} projects`}
-          </p>
+          </Link>
         </div>
       </div>
     </div>

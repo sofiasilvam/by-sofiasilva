@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Header } from "@/components/Header";
+import { ImageHero } from "@/components/ImageHero";
+import { SECTIONS, findSection } from "@/lib/sections";
+
+type PageProps = { params: Promise<{ category: string }> };
+
+export function generateStaticParams() {
+  return SECTIONS.map((section) => ({ category: section.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const section = findSection((await params).category);
+  return { title: section ? `${section.title}, by.sofiasilva` : "by.sofiasilva" };
+}
+
+export default async function SectionPage({ params }: PageProps) {
+  const section = findSection((await params).category);
+  if (!section) notFound();
+
+  return (
+    <>
+      <Header />
+      <main className="pt-header-stacked pb-section md:pt-header-lg">
+        <ImageHero image={section.hero} title={section.title} backHref="/#work">
+          <p>{section.intro}</p>
+        </ImageHero>
+        <section aria-label={`${section.category} projects`}>
+          <ul className="mt-12 flex flex-col gap-12 md:mt-[5vw] md:gap-[5vw]">
+            {section.items.map(({ project, image }) => (
+              <li key={project.slug}>
+                <div className="relative aspect-[3/2] overflow-hidden bg-line">
+                  <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" />
+                </div>
+                <div className="mt-3 px-gutter font-serif text-[0.9375rem] leading-snug md:mt-[1vw] md:px-overlay-inset md:text-caption">
+                  <span className="block">{project.name}</span>
+                  <span className="block text-ink-muted">{project.discipline}</span>
+                  <span className="block text-ink-muted">{project.credit}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </>
+  );
+}
