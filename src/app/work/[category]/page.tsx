@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { ImageHero } from "@/components/ImageHero";
+import { SectionItemScale } from "@/components/SectionItemScale";
 import { projectPageHref } from "@/lib/project-pages";
 import { SECTIONS, findSection, nextSection, sectionLabel } from "@/lib/sections";
 import { WORDMARK_TEXT } from "@/lib/site";
@@ -54,6 +55,7 @@ export default async function SectionPage({ params }: PageProps) {
               </li>
             ))}
           </ul>
+          <SectionItemScale />
         </section>
         {next ? (
           <nav aria-label="Next section" className="px-gutter pt-section md:px-overlay-inset">
