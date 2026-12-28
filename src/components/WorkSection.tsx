@@ -1,53 +1,60 @@
 import Image from "next/image";
 import Link from "next/link";
 import { WorkScreenMotion } from "@/components/WorkScreenMotion";
-import { DESKTOP_SLOTS, MOBILE_SLOTS, type PhotoSlot, WORK_SCREENS } from "@/lib/work-screens";
+import { type ScreenPhoto, WORK_SCREENS } from "@/lib/work-screens";
 
-const slotStyle = (slot: PhotoSlot, ratio: number) => ({
-  left: `${slot.left}%`,
-  top: `${slot.top}%`,
-  width: `${slot.width}%`,
-  aspectRatio: ratio,
-});
+const MIDDLE_INDEX = 1;
+
+function Photo({ photo, href, className }: { photo: ScreenPhoto; href: string; className: string }) {
+  return (
+    <Link
+      href={href}
+      tabIndex={-1}
+      aria-hidden="true"
+      data-magnet=""
+      className={`work-photo relative block shrink-0 ${className}`}
+      style={{ "--photo-ratio": photo.ratio, aspectRatio: photo.ratio } as React.CSSProperties}
+    >
+      <Image src={photo.src} alt="" fill sizes="(min-width: 640px) 26vw, 46vw" className="object-cover" />
+    </Link>
+  );
+}
+
+function Row({ photos, href, align }: { photos: readonly ScreenPhoto[]; href: string; align: string }) {
+  return (
+    <div className={`flex justify-between gap-mosaic md:col-span-3 ${align}`}>
+      {photos.map((photo, index) => (
+        <Photo
+          key={`${photo.src}-${index}`}
+          photo={photo}
+          href={href}
+          className={`work-photo-row ${index === MIDDLE_INDEX ? "hidden md:block" : ""}`}
+        />
+      ))}
+    </div>
+  );
+}
 
 export function WorkSection() {
   return (
-    <section id="work" aria-labelledby="work-heading">
+    <section id="work" aria-labelledby="work-heading" className="flex flex-col gap-work-gap py-work-gap">
       <h2 id="work-heading" className="sr-only">
         Work
       </h2>
       {WORK_SCREENS.map((screen) => (
-        <div key={screen.slug} className="work-screen relative h-svh min-h-hero-min overflow-hidden">
-          {screen.photos.map((photo, index) => (
-            <div key={`${photo.src}-${index}`}>
-              {[
-                { slot: DESKTOP_SLOTS[index], visibility: "hidden md:block" },
-                { slot: MOBILE_SLOTS[index], visibility: "md:hidden" },
-              ].map(({ slot, visibility }) =>
-                slot ? (
-                  <Link
-                    key={visibility}
-                    href={screen.href}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    data-magnet=""
-                    className={`absolute ${visibility}`}
-                    style={slotStyle(slot, photo.ratio)}
-                  >
-                    <Image src={photo.src} alt="" fill sizes="(min-width: 640px) 16vw, 46vw" className="object-cover" />
-                  </Link>
-                ) : null,
-              )}
-            </div>
-          ))}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-gutter">
-            <Link
-              href={screen.href}
-              className="pointer-events-auto font-serif text-work-title text-ink hover:underline hover:underline-offset-8"
-            >
+        <div
+          key={screen.slug}
+          className="work-screen grid h-svh min-h-hero-min grid-rows-[auto_1fr_auto] gap-y-work-row px-gutter md:grid-cols-[auto_1fr_auto]"
+        >
+          <Row photos={screen.top} href={screen.href} align="items-start" />
+          <Photo photo={screen.sides[0]} href={screen.href} className="work-photo-side hidden self-center md:block" />
+          <div className="flex items-center justify-center">
+            <Link href={screen.href} className="font-serif text-work-title text-ink hover:underline hover:underline-offset-8">
               {screen.label}
             </Link>
           </div>
+          <Photo photo={screen.sides[1]} href={screen.href} className="work-photo-side hidden self-center md:block" />
+          <Row photos={screen.bottom} href={screen.href} align="items-end" />
         </div>
       ))}
       <WorkScreenMotion />

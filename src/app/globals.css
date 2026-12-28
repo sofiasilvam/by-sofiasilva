@@ -43,6 +43,8 @@
   --text-section--line-height: 1;
   --text-work-title: clamp(2.75rem, 7vw, 8rem);
   --text-work-title--line-height: 1;
+  --spacing-work-gap: 18svh;
+  --spacing-work-row: 3svh;
   --text-overlay: clamp(0.9375rem, 1vw, 1.25rem);
   --text-overlay--line-height: 1.5;
   --color-scrim: rgb(0 0 0 / 0.45);
@@ -198,6 +200,27 @@ html:not([data-intro-done]) .logo-letter {
   transition:
     opacity 1.2s var(--ease-out-soft),
     transform 1.2s var(--ease-out-soft);
+}
+
+.work-photo {
+  width: min(calc(var(--photo-height) * var(--photo-ratio)), var(--photo-max-width));
+}
+
+.work-photo-row {
+  --photo-height: 30svh;
+  --photo-max-width: calc(50% - var(--spacing-mosaic) / 2);
+}
+
+@media (min-width: 40rem) {
+  .work-photo-row {
+    --photo-height: 27svh;
+    --photo-max-width: 27vw;
+  }
+
+  .work-photo-side {
+    --photo-height: 34svh;
+    --photo-max-width: 17vw;
+  }
 }
 
 .work-screen[data-in] {
