@@ -15,4 +15,3 @@ export const SPLASH_IMAGES: readonly SplashImage[] = [
   { src: "/work/xicama/06.jpg" },
 ];
 
-export const SPLASH_OPEN_IMAGE = "/work/sections/xicama-mural.jpg";

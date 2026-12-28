@@ -44,6 +44,8 @@
   --color-scrim: rgb(0 0 0 / 0.45);
   --color-scrim-soft: rgb(0 0 0 / 0.22);
   --color-scrim-strong: rgb(0 0 0 / 0.6);
+  --color-glass: rgb(255 255 255 / 0.12);
+  --blur-glass: 40px;
   --text-category: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
   --text-category--line-height: 1.05;
   --text-splash: calc(var(--spacing-splash-frame) * 0.155);

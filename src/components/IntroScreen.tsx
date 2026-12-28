@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { FEATURED_PROJECTS_ID } from "@/lib/site";
-import { SPLASH_IMAGES, SPLASH_OPEN_IMAGE } from "@/lib/splash";
+import { SPLASH_IMAGES } from "@/lib/splash";
 
 const START_DELAY_MS = 250;
 const STEP_MS = 230;
@@ -13,7 +13,6 @@ const HOLD_BEFORE_OPEN_MS = 350;
 const OPEN_MS = 1000;
 const HOLD_OPEN_MS = 250;
 const FADE_MS = 700;
-const LAST_INDEX = SPLASH_IMAGES.length - 1;
 const HOME_PATH = "/";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -68,42 +67,29 @@ export function IntroScreen() {
   return (
     <div
       aria-hidden="true"
-      className={`intro-screen fixed inset-0 z-[100] bg-paper transition-opacity duration-700 ease-[var(--ease-out-soft)] ${
-        phase === "leaving" ? "pointer-events-none opacity-0" : "opacity-100"
-      }`}
+      className={`intro-screen fixed inset-0 z-[100] backdrop-blur-glass transition-[opacity,background-color] duration-700 ease-[var(--ease-out-soft)] ${
+        phase === "frame" ? "bg-paper" : "bg-glass"
+      } ${phase === "leaving" ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
       <div
         data-open={phase === "frame" ? undefined : ""}
         className="splash-clip absolute inset-0 transition-[clip-path] duration-1000 ease-[var(--ease-in-out-expo)]"
       >
-        {SPLASH_IMAGES.map((image, index) => {
-          const growing = index === LAST_INDEX && phase !== "frame";
-          return (
+        <div className={`absolute inset-0 transition-opacity duration-700 ${phase === "frame" ? "opacity-100" : "opacity-0"}`}>
+          {SPLASH_IMAGES.map((image, index) => (
             <div
               key={image.src}
-              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-[width,height] duration-1000 ease-[var(--ease-in-out-expo)] ${
-                growing ? "h-svh w-screen" : "h-splash-frame-tall w-splash-frame"
-              }`}
+              className="absolute top-1/2 left-1/2 h-splash-frame-tall w-splash-frame -translate-x-1/2 -translate-y-1/2"
             >
               <div
                 data-shown={shown > index ? "" : undefined}
                 className="splash-strip absolute inset-0 transition-[clip-path] duration-500 ease-[var(--ease-out-soft)]"
               >
                 <Image src={image.src} alt="" fill loading="eager" sizes="(min-width: 640px) 16rem, 11rem" className={`object-cover ${image.position ?? ""}`} />
-                {index === LAST_INDEX ? (
-                  <Image
-                    src={SPLASH_OPEN_IMAGE}
-                    alt=""
-                    fill
-                    loading="eager"
-                    sizes="100vw"
-                    className={`object-cover transition-opacity duration-700 ${growing ? "opacity-100" : "opacity-0"}`}
-                  />
-                ) : null}
               </div>
             </div>
-          );
-        })}
+          ))}
+        </div>
         <div className="absolute inset-0 bg-scrim-soft" />
       </div>
       <p className="absolute inset-0 flex items-center justify-center font-serif text-splash text-paper">
