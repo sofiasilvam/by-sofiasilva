@@ -21,3 +21,5 @@ export const SOCIAL_LINKS: readonly { label: string; href?: string }[] = [
 
 export const WORDMARK = { lead: "by", open: "(", name: "sofiasilva", close: ")" } as const;
 export const WORDMARK_TEXT = `${WORDMARK.lead}${WORDMARK.open}${WORDMARK.name}${WORDMARK.close}`;
+
+export const FEATURED_PROJECTS_ID = "featured-projects";

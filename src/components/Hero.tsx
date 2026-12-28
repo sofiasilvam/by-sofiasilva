@@ -1,5 +1,6 @@
 import { FeaturedProjects } from "@/components/FeaturedProjects";
 import { TypingWordmark } from "@/components/TypingWordmark";
+import { FEATURED_PROJECTS_ID } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -9,7 +10,7 @@ export function Hero() {
           <TypingWordmark />
         </h1>
       </div>
-      <h2 id="featured-projects" className="sr-only">
+      <h2 id={FEATURED_PROJECTS_ID} className="sr-only">
         Featured projects
       </h2>
       <div className="md:pb-4">

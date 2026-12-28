@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
+import { FEATURED_PROJECTS_ID } from "@/lib/site";
 import { SPLASH_IMAGES, SPLASH_OPEN_IMAGE } from "@/lib/splash";
 
 const START_DELAY_MS = 250;
@@ -12,6 +14,7 @@ const OPEN_MS = 1000;
 const HOLD_OPEN_MS = 250;
 const FADE_MS = 700;
 const LAST_INDEX = SPLASH_IMAGES.length - 1;
+const HOME_PATH = "/";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 type Phase = "frame" | "open" | "leaving" | "done";
@@ -19,19 +22,23 @@ type Phase = "frame" | "open" | "leaving" | "done";
 export function IntroScreen() {
   const [shown, setShown] = useState(0);
   const [phase, setPhase] = useState<Phase>("frame");
+  const router = useRouter();
 
   useEffect(() => {
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (navigation?.type === "reload" && !document.getElementById(FEATURED_PROJECTS_ID)) {
+      router.replace(HOME_PATH);
+    }
+    window.history.scrollRestoration = "manual";
     if (window.location.hash) {
       window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
     }
     window.scrollTo(0, 0);
-    window.history.scrollRestoration = "auto";
-    const restartAtTop = () => {
-      window.history.scrollRestoration = "manual";
-    };
-    window.addEventListener("beforeunload", restartAtTop);
+    const resetScroll = () => window.scrollTo(0, 0);
+    if (document.readyState !== "complete") window.addEventListener("load", resetScroll, { once: true });
+    const cleanUp = () => window.removeEventListener("load", resetScroll);
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
-      return () => window.removeEventListener("beforeunload", restartAtTop);
+      return cleanUp;
     }
     const timers = SPLASH_IMAGES.map((_, index) =>
       window.setTimeout(() => setShown(index + 1), START_DELAY_MS + STEP_MS * index),
@@ -44,10 +51,10 @@ export function IntroScreen() {
       window.setTimeout(() => setPhase("done"), leaveAt + FADE_MS),
     );
     return () => {
-      window.removeEventListener("beforeunload", restartAtTop);
+      cleanUp();
       timers.forEach((timer) => window.clearTimeout(timer));
     };
-  }, []);
+  }, [router]);
 
   if (phase === "done") return null;
 
