@@ -41,6 +41,8 @@
   --text-about-item--line-height: 1.4;
   --text-section: clamp(3.5rem, min(15.5vw, 22svh), 17rem);
   --text-section--line-height: 1;
+  --text-work-title: clamp(2.75rem, 7vw, 8rem);
+  --text-work-title--line-height: 1;
   --text-overlay: clamp(0.9375rem, 1vw, 1.25rem);
   --text-overlay--line-height: 1.5;
   --color-scrim: rgb(0 0 0 / 0.45);
@@ -190,6 +192,19 @@ html:not([data-intro-done]) .logo-letter {
   transform: none;
 }
 
+.work-screen {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition:
+    opacity 1.2s var(--ease-out-soft),
+    transform 1.2s var(--ease-out-soft);
+}
+
+.work-screen[data-in] {
+  opacity: 1;
+  transform: none;
+}
+
 @keyframes section-item-focus {
   0% {
     transform: scale(var(--item-min-scale));
@@ -227,6 +242,12 @@ html:not([data-intro-done]) .logo-letter {
 @media (prefers-reduced-motion: reduce) {
   .intro-screen {
     display: none;
+  }
+
+  .work-screen {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .mosaic-track {
