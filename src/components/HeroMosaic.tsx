@@ -8,7 +8,7 @@ const REVERSED_ROW = 1;
 function Strip({ images, copy }: { images: readonly MosaicImage[]; copy: number }) {
   return images.map((image, index) => (
     <div key={`${copy}-${index}`} className="relative h-full shrink-0" style={{ aspectRatio: image.ratio }}>
-      <Image src={image.src} alt="" fill sizes="(min-width: 640px) 32vw, 70vw" className="object-cover" />
+      <Image src={image.src} alt="" fill loading="eager" sizes="(min-width: 640px) 32vw, 70vw" className="object-cover" />
     </div>
   ));
 }
