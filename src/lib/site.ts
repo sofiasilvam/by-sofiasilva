@@ -23,6 +23,7 @@ export const WORDMARK = { lead: "by", open: "(", name: "sofiasilva", close: ")" 
 export const WORDMARK_TEXT = `${WORDMARK.lead}${WORDMARK.open}${WORDMARK.name}${WORDMARK.close}`;
 
 export const FEATURED_PROJECTS_ID = "featured-projects";
+export const GREETING_ID = "greeting";
 
 export const GREETING_LINES = ["Hi, I’m Sofia", "and I’m a", "graphic designer"] as const;
 

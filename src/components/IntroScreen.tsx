@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
-import { FEATURED_PROJECTS_ID } from "@/lib/site";
+import { GREETING_ID } from "@/lib/site";
 import { SPLASH_IMAGES } from "@/lib/splash";
 
 const START_DELAY_MS = 250;
@@ -25,7 +25,7 @@ export function IntroScreen() {
 
   useEffect(() => {
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    if (navigation?.type === "reload" && !document.getElementById(FEATURED_PROJECTS_ID)) {
+    if (navigation?.type === "reload" && !document.getElementById(GREETING_ID)) {
       router.replace(HOME_PATH);
     }
     window.history.scrollRestoration = "manual";
