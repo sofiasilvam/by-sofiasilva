@@ -1,20 +1,17 @@
-import { FeaturedProjects } from "@/components/FeaturedProjects";
+import { HeroMosaic } from "@/components/HeroMosaic";
 import { TypingWordmark } from "@/components/TypingWordmark";
-import { FEATURED_PROJECTS_ID } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="flex flex-col">
-      <div className="flex min-h-[calc(100svh-var(--spacing-hero-peek))] flex-col items-center justify-end px-gutter pb-hero-gap-sm pt-header text-center md:pb-hero-gap md:pt-header-lg">
-        <h1 className="whitespace-nowrap text-wordmark tracking-[-0.02em] md:text-hero">
-          <TypingWordmark />
+    <section className="flex h-svh min-h-hero-min flex-col pt-header md:pt-header-lg">
+      <div className="relative flex-1 overflow-hidden bg-paper">
+        <HeroMosaic />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-scrim-strong to-transparent" />
+        <h1 className="absolute inset-x-0 bottom-0 overflow-hidden px-gutter pb-[1svh] text-center whitespace-nowrap text-wordmark tracking-[-0.02em] text-paper">
+          <span className="hero-rise inline-block pt-[0.1em] pb-[0.22em] leading-none">
+            <TypingWordmark />
+          </span>
         </h1>
-      </div>
-      <h2 id={FEATURED_PROJECTS_ID} className="sr-only">
-        Featured projects
-      </h2>
-      <div className="md:pb-4">
-        <FeaturedProjects />
       </div>
     </section>
   );

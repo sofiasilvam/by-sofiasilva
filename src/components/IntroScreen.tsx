@@ -37,7 +37,11 @@ export function IntroScreen() {
     const resetScroll = () => window.scrollTo(0, 0);
     if (document.readyState !== "complete") window.addEventListener("load", resetScroll, { once: true });
     const cleanUp = () => window.removeEventListener("load", resetScroll);
+    const markDone = () => {
+      document.documentElement.dataset.introDone = "";
+    };
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+      markDone();
       return cleanUp;
     }
     const timers = SPLASH_IMAGES.map((_, index) =>
@@ -47,7 +51,10 @@ export function IntroScreen() {
     const leaveAt = openAt + OPEN_MS + HOLD_OPEN_MS;
     timers.push(
       window.setTimeout(() => setPhase("open"), openAt),
-      window.setTimeout(() => setPhase("leaving"), leaveAt),
+      window.setTimeout(() => {
+        markDone();
+        setPhase("leaving");
+      }, leaveAt),
       window.setTimeout(() => setPhase("done"), leaveAt + FADE_MS),
     );
     return () => {
