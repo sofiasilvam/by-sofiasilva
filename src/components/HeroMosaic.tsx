@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { MosaicRestart } from "@/components/MosaicRestart";
 import { MOSAIC_ROWS, type MosaicImage } from "@/lib/mosaic";
 
 const ROW_DURATIONS_S = [160, 210, 145] as const;
@@ -27,6 +28,7 @@ export function HeroMosaic() {
           </div>
         </div>
       ))}
+      <MosaicRestart />
     </div>
   );
 }

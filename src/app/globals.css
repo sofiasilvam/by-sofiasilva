@@ -23,6 +23,8 @@
   --text-hero--line-height: 1;
   --text-greeting: min(calc((100vw - 2 * var(--spacing-gutter)) / var(--greeting-em-width)), 24svh);
   --text-greeting--line-height: 0.96;
+  --text-greeting-wide: min(calc(55vw / var(--greeting-em-width)), 24svh);
+  --text-greeting-wide--line-height: 0.96;
   --text-works: clamp(2rem, 5.1vw, 6.5rem);
   --text-works--line-height: 1.3;
   --text-nav: clamp(1.0625rem, 1.45vw, 1.625rem);

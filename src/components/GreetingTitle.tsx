@@ -11,9 +11,9 @@ const EASING = 0.06;
 const VISIBLE_THRESHOLD = 0.25;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-type GreetingTitleProps = { id: string; lines: readonly string[] };
+type GreetingTitleProps = { id: string; lines: readonly string[]; italicWords: readonly string[] };
 
-export function GreetingTitle({ id, lines }: GreetingTitleProps) {
+export function GreetingTitle({ id, lines, italicWords }: GreetingTitleProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -61,14 +61,16 @@ export function GreetingTitle({ id, lines }: GreetingTitleProps) {
   let wordIndex = 0;
   return (
     <div ref={sectionRef}>
-      <h2 ref={titleRef} id={id} className="text-greeting tracking-[-0.025em] will-change-transform">
+      <h2 ref={titleRef} id={id} className="text-greeting tracking-[-0.025em] will-change-transform md:text-greeting-wide">
         {lines.map((line) => (
           <span key={line} className="flex justify-between gap-x-[0.24em] whitespace-nowrap">
             {line.split(" ").map((word) => {
               const index = wordIndex++;
               return (
                 <span key={index} className="rise-word">
-                  <span style={{ "--i": index } as CSSProperties}>{word}</span>
+                  <span style={{ "--i": index } as CSSProperties}>
+                    {italicWords.includes(word) ? <em className="italic">{word}</em> : word}
+                  </span>
                 </span>
               );
             })}

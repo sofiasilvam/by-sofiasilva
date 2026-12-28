@@ -26,4 +26,6 @@ export const FEATURED_PROJECTS_ID = "featured-projects";
 
 export const GREETING_LINES = ["Hi, I’m Sofia", "and I’m a", "graphic designer"] as const;
 
+export const GREETING_ITALIC_WORDS: readonly string[] = ["Sofia", "designer"];
+
 export const GREETING_LINK = { href: "/about", label: "About Me" } as const;
