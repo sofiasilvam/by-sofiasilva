@@ -120,6 +120,8 @@ export const IMAGE_SIZES: Readonly<Record<string, readonly [number, number]>> = 
   "/work/sections/product-hero.jpg": [1906, 1271],
   "/work/sections/uxui-hero.jpg": [1536, 1024],
   "/work/sections/xicama-bags.jpg": [1536, 1024],
+  "/work/sections/packaging-cover.jpg": [1010, 1262],
+  "/work/sections/photography-cover.jpg": [1280, 1920],
   "/work/sections/xicama-mural.jpg": [1099, 732],
   "/work/vnt.jpg": [1920, 1050],
   "/work/xicama.jpg": [1536, 1024],

@@ -58,7 +58,7 @@ export function WorkCardItem({ card, order }: WorkCardItemProps) {
             alt={card.cover.alt}
             fill
             sizes="(min-width: 640px) 30vw, 90vw"
-            className={`object-cover transition-opacity duration-500 ease-out-soft ${open ? "opacity-0" : "opacity-100"}`}
+            className={`object-cover ${card.cover.position ?? ""} transition-opacity duration-500 ease-out-soft ${open ? "opacity-0" : "opacity-100"}`}
           />
           <div aria-hidden="true" className={`absolute inset-0 transition-opacity duration-500 ease-out-soft ${open ? "opacity-100" : "opacity-0"}`}>
             {card.previews.map((photo, photoIndex) => (
