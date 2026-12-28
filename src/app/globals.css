@@ -42,7 +42,9 @@
   --text-section: clamp(3.5rem, min(15.5vw, 22svh), 17rem);
   --text-section--line-height: 1;
   --spacing-work-gap: 18svh;
-  --spacing-work-tags: 22rem;
+  --spacing-work-tags: max(20rem, 30vw);
+  --spacing-progress: 2px;
+  --work-slide-duration: 4s;
   --text-overlay: clamp(0.9375rem, 1vw, 1.25rem);
   --text-overlay--line-height: 1.5;
   --color-scrim: rgb(0 0 0 / 0.45);
@@ -222,6 +224,21 @@ html:not([data-intro-done]) .logo-letter {
   animation: work-slide-text-in 0.8s var(--ease-out-soft) both;
 }
 
+@keyframes work-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.work-progress {
+  width: 100%;
+  transform-origin: left;
+  animation: work-progress-fill var(--work-slide-duration) linear both;
+}
+
 @keyframes section-item-focus {
   0% {
     transform: scale(var(--item-min-scale));
@@ -267,7 +284,8 @@ html:not([data-intro-done]) .logo-letter {
     transition: none;
   }
 
-  .work-slide-text {
+  .work-slide-text,
+  .work-progress {
     animation: none;
   }
 

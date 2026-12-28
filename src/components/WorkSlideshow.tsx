@@ -5,9 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { WorkSlide } from "@/lib/work-screens";
 
-const SLIDE_INTERVAL_MS = 4000;
 const IN_VIEW_THRESHOLD = 0.4;
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 type WorkSlideshowProps = { label: string; href: string; slides: readonly WorkSlide[] };
 
@@ -30,12 +28,6 @@ export function WorkSlideshow({ label, href, slides }: WorkSlideshowProps) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!inView || slides.length < 2 || window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % slides.length), SLIDE_INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [inView, slides.length]);
-
   const current = slides[active];
 
   return (
@@ -57,25 +49,51 @@ export function WorkSlideshow({ label, href, slides }: WorkSlideshowProps) {
           </div>
         ))}
       </Link>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-scrim-soft" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-scrim-strong to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-6 px-gutter pb-[6svh] md:flex-row md:items-end md:gap-[4vw]">
-        <h3 className="pointer-events-auto font-serif text-section tracking-[-0.01em]">
-          <Link href={href} className="hover:underline hover:underline-offset-8">
-            {label}
-          </Link>
-        </h3>
-        <div key={current.name} className="work-slide-text pointer-events-auto w-full max-w-(--spacing-work-tags) md:pb-[1.2svh]">
-          <Link href={current.href} className="block border-b border-line-inverse pb-2 font-serif text-nav hover:underline">
-            {current.name}
-          </Link>
-          <ul className="mt-1">
-            {current.tags.map((tag) => (
-              <li key={tag} className="border-b border-line-inverse py-1.5 text-overlay text-paper-muted">
-                {tag}
-              </li>
-            ))}
-          </ul>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-gutter pb-[5svh]">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-[4vw]">
+          <h3 className="pointer-events-auto font-serif text-section tracking-[-0.01em]">
+            <Link href={href} className="hover:underline hover:underline-offset-8">
+              {label}
+            </Link>
+          </h3>
+          <div key={current.name} className="work-slide-text pointer-events-auto w-full max-w-(--spacing-work-tags) md:pb-[1.2svh] md:text-right">
+            <Link href={current.href} className="block border-b border-paper pb-2 font-serif text-label font-semibold leading-tight hover:underline">
+              {current.name}
+            </Link>
+            <ul>
+              {current.tags.map((tag) => (
+                <li key={tag} className="border-b border-line-inverse py-2 text-caption font-medium">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+        {slides.length > 1 ? (
+          <div className="pointer-events-auto mt-[3svh] flex gap-2">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.name}
+                type="button"
+                aria-label={`Show ${slide.name}`}
+                aria-current={index === active}
+                onClick={() => setActive(index)}
+                className="group flex-1 py-2"
+              >
+                <span className="block h-progress overflow-hidden bg-line-inverse">
+                  <span
+                    key={index === active ? `${active}-on` : "off"}
+                    className={`block h-full bg-paper ${index < active ? "w-full" : index === active ? "work-progress" : "w-0"}`}
+                    style={{ animationPlayState: inView ? "running" : "paused" }}
+                    onAnimationEnd={() => setActive((current) => (current + 1) % slides.length)}
+                  />
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   );
