@@ -41,16 +41,16 @@
   --text-about-item--line-height: 1.4;
   --text-section: clamp(3.5rem, min(15.5vw, 22svh), 17rem);
   --text-section--line-height: 1;
-  --text-work-title: clamp(2.75rem, 7vw, 8rem);
-  --text-work-title--line-height: 1;
   --spacing-work-gap: 18svh;
-  --spacing-work-row: 3svh;
+  --spacing-work-tags: 22rem;
   --text-overlay: clamp(0.9375rem, 1vw, 1.25rem);
   --text-overlay--line-height: 1.5;
   --color-scrim: rgb(0 0 0 / 0.45);
   --color-scrim-soft: rgb(0 0 0 / 0.22);
   --color-scrim-strong: rgb(0 0 0 / 0.6);
   --color-glass: rgb(255 255 255 / 0.12);
+  --color-line-inverse: rgb(255 255 255 / 0.35);
+  --color-paper-muted: rgb(255 255 255 / 0.8);
   --blur-glass: 40px;
   --text-category: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
   --text-category--line-height: 1.05;
@@ -202,30 +202,24 @@ html:not([data-intro-done]) .logo-letter {
     transform 1.2s var(--ease-out-soft);
 }
 
-.work-photo {
-  width: min(calc(var(--photo-height) * var(--photo-ratio)), var(--photo-max-width));
-}
-
-.work-photo-row {
-  --photo-height: 30svh;
-  --photo-max-width: calc(50% - var(--spacing-mosaic) / 2);
-}
-
-@media (min-width: 40rem) {
-  .work-photo-row {
-    --photo-height: 27svh;
-    --photo-max-width: 27vw;
-  }
-
-  .work-photo-side {
-    --photo-height: 34svh;
-    --photo-max-width: 17vw;
-  }
-}
-
 .work-screen[data-in] {
   opacity: 1;
   transform: none;
+}
+
+@keyframes work-slide-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.work-slide-text {
+  animation: work-slide-text-in 0.8s var(--ease-out-soft) both;
 }
 
 @keyframes section-item-focus {
@@ -271,6 +265,10 @@ html:not([data-intro-done]) .logo-letter {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .work-slide-text {
+    animation: none;
   }
 
   .mosaic-track {
