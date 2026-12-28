@@ -30,3 +30,8 @@ export const GREETING_LINES = ["Hi, I’m Sofia", "and I’m a", "graphic design
 export const GREETING_ITALIC_WORDS: readonly string[] = ["Sofia", "designer"];
 
 export const GREETING_LINK = { href: "/about", label: "About Me" } as const;
+
+export const WORK_TITLE = {
+  lead: "Ideas I turn into",
+  words: ["brands.", "packaging.", "apps.", "product shots.", "stories."],
+} as const;
