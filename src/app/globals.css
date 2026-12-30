@@ -223,7 +223,6 @@ html:not([data-intro-done]) .logo-letter {
   --hero-side-w: 40vw;
   --hero-edge-h: 30svh;
   --hero-zoom-start: 1.42;
-  --hero-name-gap-max: 6vw;
   --hero-name-em-width: 5.6;
   height: 260svh;
 }
@@ -235,7 +234,6 @@ html:not([data-intro-done]) .logo-letter {
     --hero-side-w: 36vw;
     --hero-edge-h: 34svh;
     --hero-zoom-start: 1.725;
-    --hero-name-gap-max: 12vw;
   }
 }
 
@@ -248,13 +246,8 @@ html:not([data-intro-done]) .logo-letter {
 }
 
 .hero-name {
-  font-size: calc((100vw - 2 * var(--spacing-gutter) - var(--hero-name-gap-max)) / var(--hero-name-em-width));
+  font-size: calc((100vw - 2 * var(--spacing-gutter)) / var(--hero-name-em-width));
   line-height: 1;
-}
-
-.hero-name-gap {
-  width: calc(var(--hero-name-gap-max) * var(--hero-progress));
-  opacity: var(--hero-progress);
 }
 
 .hero-name-grow {

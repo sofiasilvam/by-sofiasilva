@@ -50,9 +50,6 @@ export function HomeHero() {
         <h1 className="hero-name pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center px-gutter font-serif whitespace-nowrap text-paper">
           <span className="sr-only">{WORDMARK_TEXT}</span>
           <span aria-hidden="true">{WORDMARK.lead}</span>
-          <span aria-hidden="true" className="hero-name-gap flex items-center justify-center">
-            <span className="block h-px w-4/5 bg-paper" />
-          </span>
           <em aria-hidden="true" className="flex italic">
             {WORDMARK.open}
             {WORDMARK_NAME_PARTS.map((part, index) => (
