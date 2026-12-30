@@ -28,11 +28,7 @@ export function HomeHero() {
           ))}
         </div>
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[22svh] bg-gradient-to-b from-scrim to-transparent" />
-        <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-gutter py-5 text-paper md:py-7">
-          <Link href="/" aria-label={`${WORDMARK_TEXT}, home`} className="font-serif text-nav">
-            {WORDMARK.lead}
-            <em className="italic">{`${WORDMARK.open}${WORDMARK.name}${WORDMARK.close}`}</em>
-          </Link>
+        <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-end px-gutter py-5 text-paper md:py-7">
           <nav aria-label="Main">
             <ul className="flex gap-5 font-serif text-nav md:gap-8">
               {HOME_NAV_LINKS.map((link) => (
