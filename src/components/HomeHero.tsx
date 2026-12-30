@@ -24,6 +24,7 @@ export function HomeHero() {
                 sizes={index === CENTER_INDEX ? "100vw" : "40vw"}
                 className="object-cover"
               />
+              <span aria-hidden="true" className="absolute inset-0 bg-scrim-soft" />
             </div>
           ))}
         </div>
