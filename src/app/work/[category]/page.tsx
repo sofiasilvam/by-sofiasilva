@@ -28,7 +28,7 @@ export default async function SectionPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main className="pt-header-stacked pb-section md:pt-header-lg">
+      <main className="pt-header pb-section md:pt-header-lg">
         <ImageHero image={section.hero} title={section.title} backHref="/work" objectPosition={section.heroPosition}>
           <p>{section.intro}</p>
         </ImageHero>

@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <Header contactHref="#contact" />
-      <main className="pt-header-stacked md:pt-header-lg">
+      <main className="pt-header md:pt-header-lg">
         <section className="px-gutter pt-10 pb-16 md:pt-16 md:pb-24">
           {section ? (
             <Link
