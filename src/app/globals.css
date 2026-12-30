@@ -257,6 +257,11 @@ html:not([data-intro-done]) .logo-letter {
   opacity: var(--hero-progress);
 }
 
+.hero-name-grow {
+  max-width: calc(var(--grow-width, 0px) * var(--hero-progress));
+  opacity: var(--hero-progress);
+}
+
 .hero-hint {
   opacity: calc(1 - var(--hero-progress) * 6);
 }
@@ -315,6 +320,11 @@ html:not([data-intro-done]) .logo-letter {
 
   .home-hero {
     height: 100svh;
+  }
+
+  .hero-name-grow {
+    max-width: none;
+    opacity: 1;
   }
 
   .fade-up {

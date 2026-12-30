@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HomeHeroMotion } from "@/components/HomeHeroMotion";
 import { HERO_GRID, HERO_PHOTO } from "@/lib/home";
-import { HOME_NAV_LINKS, PRIMARY_CTA_LABEL, SCROLL_HINT, WHATSAPP_URL, WORDMARK, WORDMARK_TEXT } from "@/lib/site";
+import { HOME_NAV_LINKS, PRIMARY_CTA_LABEL, SCROLL_HINT, WHATSAPP_URL, WORDMARK, WORDMARK_NAME_PARTS, WORDMARK_TEXT } from "@/lib/site";
 
 const CENTER_INDEX = 4;
 
@@ -53,7 +53,16 @@ export function HomeHero() {
           <span aria-hidden="true" className="hero-name-gap flex items-center justify-center">
             <span className="block h-px w-4/5 bg-paper" />
           </span>
-          <em aria-hidden="true" className="italic">{`${WORDMARK.open}${WORDMARK.name}${WORDMARK.close}`}</em>
+          <em aria-hidden="true" className="flex italic">
+            {WORDMARK.open}
+            {WORDMARK_NAME_PARTS.map((part, index) => (
+              <span key={index} className="flex">
+                {part.initial}
+                <span className="hero-name-grow inline-block overflow-hidden">{part.rest}</span>
+              </span>
+            ))}
+            {WORDMARK.close}
+          </em>
         </h1>
         <p className="hero-hint absolute inset-x-0 bottom-6 text-center font-serif text-overlay text-paper md:bottom-8">
           ( {SCROLL_HINT} )
