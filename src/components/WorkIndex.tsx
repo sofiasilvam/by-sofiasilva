@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { ALL_FILTER, WORK_ENTRIES, WORK_FILTERS, type WorkEntry } from "@/lib/work-index";
 
 const FILTER_PARAM = "type";
 const FILTER_EVENT = "work-filter-change";
+const ENTRY_SELECTOR = ".work-entry";
+const IN_VIEW_THRESHOLD = 0.15;
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener(FILTER_EVENT, onChange);
@@ -24,17 +26,17 @@ const readFilter = () => {
 
 const readServerFilter = () => ALL_FILTER.slug;
 
-function EntryCard({ entry }: { entry: WorkEntry }) {
+function EntryCard({ entry, side }: { entry: WorkEntry; side: "left" | "right" }) {
   return (
-    <li className="work-entry">
+    <li className="work-entry" data-side={side}>
       <Link href={entry.href} className="group block">
-        <span className="relative block aspect-[3/2] overflow-hidden rounded-card bg-surface">
+        <span className="work-entry-media relative block aspect-[3/2] overflow-hidden rounded-card bg-surface">
           <Image
             src={entry.image.src}
             alt={entry.image.alt}
             fill
             sizes="(min-width: 640px) 36vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]"
+            className="work-entry-image object-cover"
           />
         </span>
         <span className="mt-3 flex items-baseline justify-between gap-4">
@@ -48,6 +50,27 @@ function EntryCard({ entry }: { entry: WorkEntry }) {
 
 export function WorkIndex() {
   const active = useSyncExternalStore(subscribe, readFilter, readServerFilter);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const shownFilter = useRef<string | null>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (shownFilter.current !== null && shownFilter.current !== active) root.dataset.filtered = "";
+    shownFilter.current = active;
+    const observer = new IntersectionObserver(
+      (records) => {
+        records.forEach((record) => {
+          if (!record.isIntersecting) return;
+          (record.target as HTMLElement).dataset.in = "";
+          observer.unobserve(record.target);
+        });
+      },
+      { threshold: IN_VIEW_THRESHOLD },
+    );
+    root.querySelectorAll(ENTRY_SELECTOR).forEach((entry) => observer.observe(entry));
+    return () => observer.disconnect();
+  }, [active]);
 
   const choose = (slug: string) => {
     const url = new URL(window.location.href);
@@ -62,9 +85,9 @@ export function WorkIndex() {
   const right = entries.filter((_, index) => index % 2 === 1);
 
   return (
-    <div className="md:grid md:grid-cols-[1fr_auto_1fr] md:gap-x-[4vw]">
-      <nav aria-label="Filter work" className="md:col-start-2 md:row-start-1">
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 md:sticky md:top-1/2 md:mt-[30svh] md:flex-col md:gap-0">
+    <div ref={rootRef} className="md:grid md:grid-cols-[1fr_auto_1fr] md:gap-x-[4vw]">
+      <nav aria-label="Filter work" className="work-filter sticky top-0 z-10 -mx-gutter bg-paper px-gutter py-3 md:static md:mx-0 md:bg-transparent md:p-0 md:col-start-2 md:row-start-1">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 md:sticky md:top-[38svh] md:mt-[38svh] md:flex-col md:gap-0">
           {WORK_FILTERS.map((filter) => (
             <li key={filter.slug}>
               <button
@@ -83,17 +106,17 @@ export function WorkIndex() {
       </nav>
       <ul key={`left-${active}`} className="mt-10 flex flex-col gap-[8svh] md:col-start-1 md:row-start-1 md:mt-0">
         {left.map((entry) => (
-          <EntryCard key={entry.slug} entry={entry} />
+          <EntryCard key={entry.slug} entry={entry} side="left" />
         ))}
         {right.map((entry) => (
           <span key={entry.slug} className="contents md:hidden">
-            <EntryCard entry={entry} />
+            <EntryCard entry={entry} side="right" />
           </span>
         ))}
       </ul>
       <ul key={`right-${active}`} className="hidden flex-col gap-[8svh] md:col-start-3 md:row-start-1 md:flex md:pt-[24svh]">
         {right.map((entry) => (
-          <EntryCard key={entry.slug} entry={entry} />
+          <EntryCard key={entry.slug} entry={entry} side="right" />
         ))}
       </ul>
     </div>
