@@ -46,6 +46,12 @@
   --spacing-work-card: calc((100% - 2 * var(--spacing-card-gap)) / 3);
   --spacing-card-gap: clamp(1rem, 1.6vw, 2rem);
   --color-surface: #f7f7f5;
+  --text-latest: clamp(3rem, 9vw, 10rem);
+  --text-latest--line-height: 1;
+  --text-latest-name: clamp(2.5rem, 6vw, 7rem);
+  --spacing-latest-card: 70vw;
+  --text-filter: clamp(1.25rem, 1.6vw, 2rem);
+  --spacing-hero-grid-gap: clamp(0.5rem, 1vw, 1rem);
   --text-overlay: clamp(0.9375rem, 1vw, 1.25rem);
   --text-overlay--line-height: 1.5;
   --color-scrim: rgb(0 0 0 / 0.45);
@@ -210,6 +216,51 @@ html:not([data-intro-done]) .logo-letter {
   transform: none;
 }
 
+.home-hero {
+  --hero-progress: 0;
+  --hero-center-w: 84vw;
+  --hero-center-h: 72svh;
+  --hero-side-w: 40vw;
+  --hero-edge-h: 30svh;
+  --hero-zoom-start: 1.42;
+  --hero-name-gap-max: 6vw;
+  --hero-name-em-width: 5.6;
+  height: 260svh;
+}
+
+@media (min-width: 40rem) {
+  .home-hero {
+    --hero-center-w: 58vw;
+    --hero-center-h: 62svh;
+    --hero-side-w: 36vw;
+    --hero-edge-h: 34svh;
+    --hero-zoom-start: 1.725;
+    --hero-name-gap-max: 12vw;
+  }
+}
+
+.hero-grid {
+  grid-template-columns: var(--hero-side-w) var(--hero-center-w) var(--hero-side-w);
+  grid-template-rows: var(--hero-edge-h) var(--hero-center-h) var(--hero-edge-h);
+  gap: var(--spacing-hero-grid-gap);
+  transform: translate(-50%, -50%) scale(calc(var(--hero-zoom-start) + (1 - var(--hero-zoom-start)) * var(--hero-progress)));
+  will-change: transform;
+}
+
+.hero-name {
+  font-size: calc((100vw - 2 * var(--spacing-gutter) - var(--hero-name-gap-max)) / var(--hero-name-em-width));
+  line-height: 1;
+}
+
+.hero-name-gap {
+  width: calc(var(--hero-name-gap-max) * var(--hero-progress));
+  opacity: var(--hero-progress);
+}
+
+.hero-hint {
+  opacity: calc(1 - var(--hero-progress) * 6);
+}
+
 @keyframes work-title-word-in {
   from {
     transform: translateY(100%);
@@ -260,6 +311,10 @@ html:not([data-intro-done]) .logo-letter {
 @media (prefers-reduced-motion: reduce) {
   .intro-screen {
     display: none;
+  }
+
+  .home-hero {
+    height: 100svh;
   }
 
   .fade-up {

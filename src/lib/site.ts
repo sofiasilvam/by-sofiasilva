@@ -7,7 +7,7 @@ export const ADOBE_FONTS_KIT_URL = "https://use.typekit.net/cka5svm.css";
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work" },
   { label: "About Me", href: "/about" },
 ] as const;
 
@@ -35,3 +35,14 @@ export const WORK_TITLE = {
   lead: "Ideas I turn into",
   words: ["brands.", "packaging.", "apps.", "product shots.", "stories."],
 } as const;
+
+export const HOME_NAV_LINKS = [
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+] as const;
+
+export const SCROLL_HINT = "Scroll down";
+
+export const LATEST_TITLE = "Latest projects";
+export const LATEST_PROJECT_SLUGS = ["xicama", "esse-studio", "activit", "caliz-del-sol"] as const;
+export const VIEW_ALL_WORK = { href: "/work", label: "View all work" } as const;

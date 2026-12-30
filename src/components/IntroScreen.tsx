@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { GREETING_ID } from "@/lib/site";
-import { SPLASH_IMAGES } from "@/lib/splash";
+import { SPLASH_ENABLED, SPLASH_IMAGES } from "@/lib/splash";
 
 const START_DELAY_MS = 250;
 const STEP_MS = 230;
@@ -39,7 +39,7 @@ export function IntroScreen() {
     const markDone = () => {
       document.documentElement.dataset.introDone = "";
     };
-    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+    if (!SPLASH_ENABLED || window.matchMedia(REDUCED_MOTION_QUERY).matches) {
       markDone();
       return cleanUp;
     }
@@ -62,7 +62,7 @@ export function IntroScreen() {
     };
   }, [router]);
 
-  if (phase === "done") return null;
+  if (!SPLASH_ENABLED || phase === "done") return null;
 
   return (
     <div

@@ -29,7 +29,7 @@ export default async function SectionPage({ params }: PageProps) {
     <>
       <Header />
       <main className="pt-header-stacked pb-section md:pt-header-lg">
-        <ImageHero image={section.hero} title={section.title} backHref="/#work" objectPosition={section.heroPosition}>
+        <ImageHero image={section.hero} title={section.title} backHref="/work" objectPosition={section.heroPosition}>
           <p>{section.intro}</p>
         </ImageHero>
         <section aria-label={`${section.category} projects`}>

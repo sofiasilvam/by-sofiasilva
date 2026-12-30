@@ -1,17 +1,13 @@
-import { Header } from "@/components/Header";
 import { Greeting } from "@/components/Greeting";
-import { Hero } from "@/components/Hero";
-import { WorkSection } from "@/components/WorkSection";
+import { HomeHero } from "@/components/HomeHero";
+import { LatestProjects } from "@/components/LatestProjects";
 
 export default function Home() {
   return (
-    <>
-      <Header showWordmark={false} />
-      <main>
-        <Hero />
-        <Greeting />
-        <WorkSection />
-      </main>
-    </>
+    <main>
+      <HomeHero />
+      <Greeting />
+      <LatestProjects />
+    </main>
   );
 }

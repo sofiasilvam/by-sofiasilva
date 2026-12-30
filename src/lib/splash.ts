@@ -1,3 +1,5 @@
+export const SPLASH_ENABLED = false;
+
 export type SplashImage = {
   src: string;
   position?: string;
