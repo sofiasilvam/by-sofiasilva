@@ -27,6 +27,7 @@ export function HomeHero() {
             </div>
           ))}
         </div>
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[22svh] bg-gradient-to-b from-scrim to-transparent" />
         <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-gutter py-5 text-paper md:py-7">
           <Link href="/" aria-label={`${WORDMARK_TEXT}, home`} className="font-serif text-nav">
             {WORDMARK.lead}
