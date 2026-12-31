@@ -10,7 +10,7 @@ export function HomeHero() {
   const cells = [...HERO_GRID.slice(0, CENTER_INDEX), HERO_PHOTO, ...HERO_GRID.slice(CENTER_INDEX)];
 
   return (
-    <section className="home-hero relative">
+    <section className="home-hero relative bg-ink">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="hero-grid absolute top-1/2 left-1/2 grid">
           {cells.map((photo, index) => (
