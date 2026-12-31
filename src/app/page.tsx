@@ -1,5 +1,6 @@
 import { Greeting } from "@/components/Greeting";
 import { HomeHero } from "@/components/HomeHero";
+import { HomeWork } from "@/components/HomeWork";
 import { LatestProjects } from "@/components/LatestProjects";
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
       <HomeHero />
       <Greeting />
       <LatestProjects />
+      <HomeWork />
     </main>
   );
 }

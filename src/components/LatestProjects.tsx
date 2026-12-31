@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { LATEST_PROJECTS } from "@/lib/home";
-import { LATEST_TITLE, VIEW_ALL_WORK } from "@/lib/site";
+import { LATEST_TITLE } from "@/lib/site";
 
 export function LatestProjects() {
   return (
-    <section id="work" aria-labelledby="latest-heading" className="px-gutter pb-section">
+    <section id="latest" aria-labelledby="latest-heading" className="px-gutter pb-section">
       <Reveal>
         <h2 id="latest-heading" className="text-center font-serif text-latest tracking-[-0.02em]">
           {LATEST_TITLE}
@@ -36,15 +36,6 @@ export function LatestProjects() {
           </li>
         ))}
       </ul>
-      <Reveal className="flex justify-center">
-        <Link
-          href={VIEW_ALL_WORK.href}
-          className="inline-flex h-control items-center gap-3 rounded-pill bg-ink px-6 font-medium text-paper transition-colors duration-200 ease-out-soft hover:bg-primary"
-        >
-          <span aria-hidden="true" className="size-1.5 rounded-pill bg-paper" />
-          {VIEW_ALL_WORK.label}
-        </Link>
-      </Reveal>
     </section>
   );
 }

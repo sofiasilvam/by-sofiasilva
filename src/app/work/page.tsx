@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
-import { WorkIndex } from "@/components/WorkIndex";
+import { WorkGallery } from "@/components/WorkGallery";
 import { WORDMARK_TEXT } from "@/lib/site";
 
 const PAGE_TITLE = "Work";
@@ -12,10 +12,8 @@ export default function WorkPage() {
     <>
       <Header />
       <main className="px-gutter pt-header pb-section md:pt-header-lg">
-        <h1 className="sr-only">{PAGE_TITLE}</h1>
-        <div className="pt-10 md:pt-16">
-          <WorkIndex />
-        </div>
+        <h1 className="py-[12svh] text-center font-serif text-work-page-title md:py-[14svh]">{PAGE_TITLE}</h1>
+        <WorkGallery />
       </main>
     </>
   );

@@ -54,6 +54,8 @@
   --spacing-card-gap: clamp(1rem, 1.6vw, 2rem);
   --color-surface: #f7f7f5;
   --text-latest: clamp(3rem, 9vw, 10rem);
+  --text-work-page-title: clamp(4.5rem, 14vw, 16rem);
+  --text-work-page-title--line-height: 0.9;
   --text-latest--line-height: 1;
   --text-latest-name: clamp(2.5rem, 6vw, 7rem);
   --spacing-latest-card: 70vw;
