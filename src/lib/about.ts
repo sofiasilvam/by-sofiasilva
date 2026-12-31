@@ -87,3 +87,9 @@ export const ABOUT_BLOCKS: readonly AboutBlock[] = [
     ],
   },
 ];
+
+const SKILLS_TITLE = "Skills";
+
+export const SKILLS: readonly string[] = ABOUT_BLOCKS.flatMap((block) =>
+  block.kind === "list" && block.title === SKILLS_TITLE ? block.items : [],
+);

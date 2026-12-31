@@ -11,9 +11,9 @@ const EASING = 0.06;
 const VISIBLE_THRESHOLD = 0.25;
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-type GreetingTitleProps = { id: string; lines: readonly string[]; italicWords: readonly string[] };
+type GreetingTitleProps = { id: string; lines: readonly string[]; italicWords: readonly string[]; tags: readonly string[] };
 
-export function GreetingTitle({ id, lines, italicWords }: GreetingTitleProps) {
+export function GreetingTitle({ id, lines, italicWords, tags }: GreetingTitleProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -31,6 +31,14 @@ export function GreetingTitle({ id, lines, italicWords }: GreetingTitleProps) {
       title.style.transform = `perspective(${PERSPECTIVE_PX}px) rotateY(${(tilt.x * TILT_Y_DEG).toFixed(2)}deg) rotateX(${(-tilt.y * TILT_X_DEG).toFixed(2)}deg) translate3d(${(tilt.x * SHIFT_X_PX).toFixed(1)}px, ${(tilt.y * SHIFT_Y_PX).toFixed(1)}px, 0)`;
       frame = window.requestAnimationFrame(tick);
     };
+    const showTags = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") section.dataset.hover = "";
+    };
+    const hideTags = () => {
+      delete section.dataset.hover;
+    };
+    section.addEventListener("pointerenter", showTags);
+    section.addEventListener("pointerleave", hideTags);
     const onPointer = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       mouse.x = event.clientX / window.innerWidth;
@@ -53,6 +61,8 @@ export function GreetingTitle({ id, lines, italicWords }: GreetingTitleProps) {
     window.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
       observer.disconnect();
+      section.removeEventListener("pointerenter", showTags);
+      section.removeEventListener("pointerleave", hideTags);
       window.removeEventListener("pointermove", onPointer);
       window.cancelAnimationFrame(frame);
     };
@@ -60,7 +70,7 @@ export function GreetingTitle({ id, lines, italicWords }: GreetingTitleProps) {
 
   let wordIndex = 0;
   return (
-    <div ref={sectionRef}>
+    <div ref={sectionRef} className="greeting-tags relative">
       <h2 ref={titleRef} id={id} className="text-greeting tracking-[-0.025em] will-change-transform md:text-greeting-wide">
         {lines.map((line) => (
           <span key={line} className="flex justify-between gap-x-[0.24em] whitespace-nowrap">
@@ -77,6 +87,13 @@ export function GreetingTitle({ id, lines, italicWords }: GreetingTitleProps) {
           </span>
         ))}
       </h2>
+      <ul aria-hidden="true" className="pointer-events-none">
+        {tags.map((tag, index) => (
+          <li key={tag} className="skill-tag" style={{ "--i": index } as CSSProperties}>
+            {tag}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
