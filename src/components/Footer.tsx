@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Wordmark } from "@/components/Wordmark";
 import { SECTIONS, sectionLabel } from "@/lib/sections";
 import { EMAIL, NAV_LINKS, SOCIAL_LINKS, WHATSAPP_DISPLAY, WHATSAPP_URL, WORDMARK_TEXT } from "@/lib/site";
 
 const COPYRIGHT_YEAR = 2026;
+const FOOTER_PHOTO = "/footer/boat-windows.jpg";
 
 const LINK_CLASSES =
   "underline underline-offset-4 decoration-paper/40 transition-colors duration-200 ease-out-soft hover:decoration-paper";
@@ -27,12 +29,15 @@ function SocialIcon({ label }: { label: string }) {
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-primary px-gutter pt-16 pb-10 text-paper md:pt-[5vw] md:pb-[2.5vw]">
-      <div className="grid grid-cols-2 gap-x-gutter gap-y-12 md:grid-cols-[1.6fr_1fr_1fr_auto]">
+    <footer id="contact" className="relative isolate overflow-hidden px-gutter pt-16 pb-10 text-paper md:flex md:min-h-svh md:flex-col md:justify-between md:pt-[4vw] md:pb-[2.5vw]">
+      <Image src={FOOTER_PHOTO} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-scrim-strong" />
+      <Link href="/" aria-label={`${WORDMARK_TEXT}, home`} className="block">
+        <Wordmark className="footer-wordmark block whitespace-nowrap" />
+      </Link>
+      <div>
+      <div className="mt-12 grid grid-cols-2 gap-x-gutter gap-y-12 border-t border-line-inverse pt-8 md:mt-0 md:grid-cols-[1.6fr_1fr_1fr_auto]">
         <div className="col-span-2 flex flex-col gap-3 md:col-span-1">
-          <Link href="/" aria-label={`${WORDMARK_TEXT}, home`} className="w-fit">
-            <Wordmark className="text-label leading-none" />
-          </Link>
           <a href={`mailto:${EMAIL}`} className={`w-fit text-[0.9375rem] ${LINK_CLASSES}`}>
             {EMAIL}
           </a>
@@ -88,8 +93,9 @@ export function Footer() {
           })}
         </ul>
       </div>
-      <div className="mt-14 border-t border-paper/30 pt-6 text-[0.875rem] text-paper/70 md:mt-[4vw]">
+      <div className="mt-14 border-t border-line-inverse pt-6 text-[0.875rem] text-paper/70 md:mt-[4vw]">
         © {COPYRIGHT_YEAR} Sofia Silva
+      </div>
       </div>
     </footer>
   );

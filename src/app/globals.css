@@ -113,6 +113,7 @@
   --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
 
   --wordmark-em-width: 4.94;
+  --footer-wordmark-em-width: 5.35;
   --greeting-em-width: 6.3;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -283,6 +284,11 @@ html:not([data-intro-done]) .logo-letter {
   .work-entry[data-in] a:hover .work-entry-image {
     scale: 1.03;
   }
+}
+
+.footer-wordmark {
+  font-size: calc((100vw - 2 * var(--spacing-gutter)) / var(--footer-wordmark-em-width));
+  line-height: 1;
 }
 
 .skill-tag {
