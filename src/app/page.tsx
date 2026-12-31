@@ -1,17 +1,15 @@
-import { ContactBlock } from "@/components/ContactBlock";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { WorkByCategory } from "@/components/WorkByCategory";
+import { Greeting } from "@/components/Greeting";
+import { HomeHero } from "@/components/HomeHero";
+import { HomeWork } from "@/components/HomeWork";
+import { LatestProjects } from "@/components/LatestProjects";
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <WorkByCategory />
-        <ContactBlock />
-      </main>
-    </>
+    <main>
+      <HomeHero />
+      <Greeting />
+      <LatestProjects />
+      <HomeWork />
+    </main>
   );
 }

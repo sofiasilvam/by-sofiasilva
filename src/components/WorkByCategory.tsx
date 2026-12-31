@@ -1,67 +1,136 @@
 "use client";
 
-import { useState } from "react";
-import { ProjectCard } from "@/components/ProjectCard";
-import { CATEGORIES_WITH_PROJECTS, type Category, projectsIn } from "@/lib/projects";
+import Image from "next/image";
+import Link from "next/link";
+import { type MouseEvent, type PointerEvent, useEffect, useRef, useState } from "react";
+import {
+  CATEGORIES_WITH_PROJECTS,
+  CATEGORY_FEATURES,
+  CATEGORY_SHORT_LABELS,
+  type Category,
+} from "@/lib/projects";
+import { sectionHref } from "@/lib/sections";
 
-const SLOT_CLASSES = [
-  "md:col-start-1 md:row-start-1 md:self-start",
-  "md:col-start-3 md:row-start-1 md:self-start",
-  "md:col-start-3 md:row-start-2 md:self-end",
-  "md:col-start-1 md:row-start-2 md:self-end",
-] as const;
+const HOVER_INTENT_MS = 120;
+
+type Pointer = { x: number; y: number; time: number };
+
+function isStale(point: Pointer) {
+  return performance.now() - point.time > HOVER_INTENT_MS;
+}
+
+function isHeadingTo(target: DOMRect, from: Pointer, to: Pointer) {
+  const dx = to.x - from.x;
+  const run = target.left - from.x;
+  if (dx <= 0 || run <= 0) return false;
+  const slope = (to.y - from.y) / dx;
+  return slope >= (target.top - from.y) / run && slope <= (target.bottom - from.y) / run;
+}
 
 export function WorkByCategory() {
   const [active, setActive] = useState<Category>(CATEGORIES_WITH_PROJECTS[0]);
-  const projects = projectsIn(active);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const featureRef = useRef<HTMLDivElement>(null);
+  const pointer = useRef<{ previous?: Pointer; current?: Pointer }>({});
+  const feature = CATEGORY_FEATURES[active];
+  const activeLabel = CATEGORY_SHORT_LABELS[active] ?? active;
+  const activeHref = sectionHref(active) ?? "/#work";
+  const lastPointer = useRef<string>("mouse");
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  const choose = (category: Category) => {
+    window.clearTimeout(hoverTimer.current);
+    setActive(category);
+  };
+
+  const trackPointer = (event: MouseEvent<HTMLUListElement>) => {
+    pointer.current = {
+      previous: pointer.current.current,
+      current: { x: event.clientX, y: event.clientY, time: event.timeStamp },
+    };
+  };
+
+  const aimingAtFeature = () => {
+    const { previous, current } = pointer.current;
+    const target = featureRef.current?.getBoundingClientRect();
+    if (!previous || !current || !target) return false;
+    if (isStale(current)) return false;
+    return isHeadingTo(target, previous, current);
+  };
+
+  const chooseOnRest = (category: Category) => {
+    window.clearTimeout(hoverTimer.current);
+    const settle = () => {
+      if (aimingAtFeature()) {
+        hoverTimer.current = window.setTimeout(settle, HOVER_INTENT_MS);
+        return;
+      }
+      setActive(category);
+    };
+    hoverTimer.current = window.setTimeout(settle, HOVER_INTENT_MS);
+  };
+
+  const cancelRest = () => window.clearTimeout(hoverTimer.current);
 
   return (
-    <section id="work" aria-labelledby="work-heading" className="px-gutter py-section">
-      <h2 id="work-heading" className="sr-only">
-        Work
-      </h2>
-      <div className="grid gap-10 md:h-[50rem] md:grid-cols-[minmax(0,14rem)_1fr_minmax(0,14rem)] md:grid-rows-2 md:gap-x-8 md:gap-y-12">
-        <ul className="flex flex-col items-start md:col-start-2 md:row-span-2 md:row-start-1 md:items-center md:justify-center">
+    <div className="px-gutter md:px-works-inset">
+      <p className="font-serif text-label">Work</p>
+      <div className="mt-8 flex flex-col gap-10 md:mt-[8svh] md:flex-row md:items-start md:justify-between md:pl-[4vw]">
+        <ul className="flex flex-col md:w-works-list" onMouseMove={trackPointer}>
           {CATEGORIES_WITH_PROJECTS.map((category) => {
             const isActive = category === active;
             return (
-              <li key={category}>
-                <button
-                  type="button"
-                  aria-pressed={isActive}
-                  aria-controls="work-projects"
-                  onClick={() => setActive(category)}
-                  onMouseEnter={() => setActive(category)}
-                  onFocus={() => setActive(category)}
-                  className={`font-serif text-category transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
-                    isActive ? "text-ink" : "text-ink-faint hover:text-ink"
+              <li key={category} className="border-b border-ink-faint">
+                <Link
+                  href={sectionHref(category) ?? "/#work"}
+                  aria-current={isActive ? "true" : undefined}
+                  onPointerDown={(event: PointerEvent) => {
+                    lastPointer.current = event.pointerType;
+                  }}
+                  onClick={(event) => {
+                    if (lastPointer.current === "touch" && !isActive) {
+                      event.preventDefault();
+                      choose(category);
+                    }
+                  }}
+                  onMouseEnter={() => chooseOnRest(category)}
+                  onMouseLeave={cancelRest}
+                  onFocus={() => choose(category)}
+                  className={`block w-full whitespace-nowrap pl-[1.5vw] text-left font-serif text-[2.25rem] leading-[1.3] transition-colors duration-300 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:text-works ${
+                    isActive
+                      ? "font-semibold text-ink"
+                      : "text-ink-faint hover:text-ink"
                   }`}
                 >
-                  {category}
-                  <sup className="ml-1 align-super font-sans text-[0.8125rem]">
-                    {projectsIn(category).length}
-                  </sup>
-                </button>
+                  {CATEGORY_SHORT_LABELS[category] ?? category}
+                </Link>
               </li>
             );
           })}
         </ul>
-        <ol
-          id="work-projects"
-          aria-live="polite"
-          aria-label={`${active} projects`}
-          className="-mx-gutter flex scroll-pl-gutter snap-x snap-mandatory gap-3 overflow-x-auto px-gutter [touch-action:pan-x] [scrollbar-width:none] md:contents"
-        >
-          {projects.map((project, index) => (
-            <li
-              key={`${active}-${project.slug}`}
-              className={`w-strip-card shrink-0 snap-start animate-card-in md:w-full ${SLOT_CLASSES[index % SLOT_CLASSES.length]}`}
-            >
-              <ProjectCard project={project} sizes="(min-width: 768px) 14rem, 72vw" />
-            </li>
-          ))}
-        </ol>
+        <div id="work-feature" ref={featureRef} aria-live="polite" className="md:w-works-image">
+          {feature ? (
+            <Link key={active} href={activeHref} className="block animate-card-in" aria-label={`${activeLabel} projects`}>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-line">
+                <Image
+                  src={feature.image.src}
+                  alt={feature.image.alt}
+                  fill
+                  sizes="(min-width: 768px) 30vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </Link>
+          ) : null}
+          <Link
+            href={activeHref}
+            className="mt-4 inline-block font-serif text-[1rem] text-ink-muted underline underline-offset-4 transition-colors duration-300 ease-out-soft hover:text-ink"
+          >
+            {`See all ${activeLabel} projects`}
+          </Link>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

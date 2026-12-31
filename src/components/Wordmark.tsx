@@ -1,3 +1,5 @@
+import { WORDMARK } from "@/lib/site";
+
 type WordmarkProps = {
   className?: string;
 };
@@ -5,7 +7,12 @@ type WordmarkProps = {
 export function Wordmark({ className = "" }: WordmarkProps) {
   return (
     <span className={`font-serif ${className}`}>
-      <em className="italic">by</em>.sofiasilva
+      {WORDMARK.lead}
+      <em className="italic">
+        {WORDMARK.open}
+        {WORDMARK.name}
+        {WORDMARK.close}
+      </em>
     </span>
   );
 }
